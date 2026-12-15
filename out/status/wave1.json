@@ -1,9 +1,9 @@
 {
   "wave": 1,
   "stage": "validate",
-  "state": "running",
+  "state": "done",
   "attempt": 1,
   "failing_checks": [],
-  "detail": "running tools/validate.py 1",
-  "updated_at": "2026-12-15T05:16:55Z"
+  "detail": "attempt 1 PASS: static 22/22, 0 failing",
+  "updated_at": "2026-12-15T05:17:04Z"
 }
