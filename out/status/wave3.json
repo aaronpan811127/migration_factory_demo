@@ -1,0 +1,9 @@
+{
+  "wave": 3,
+  "stage": "execute",
+  "state": "done",
+  "attempt": 1,
+  "failing_checks": [],
+  "detail": "run 50001 SUCCESS 0.881s, MART_DAILY_SALES retry 1, e2e 9/9 pass, wave2 job retired, Talend trigger disabled, frozen",
+  "updated_at": "2026-12-15T05:30:34Z"
+}

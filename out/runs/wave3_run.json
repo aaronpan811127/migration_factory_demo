@@ -1,0 +1,220 @@
+{
+  "wave": 3,
+  "started_at": "2026-12-15T05:30:20+00:00",
+  "duration_s": 0.881,
+  "review": "approved",
+  "result": "SUCCESS",
+  "events": [
+    "restored talend_migration_wave2 from databricks/jobs/wave2.json",
+    "created talend_migration_wave3 job_id=1002",
+    "retired talend_migration_wave2 job_id=1001",
+    "Talend master rewritten (final): talend_project/hybrid/MASTER_NIGHTLY_wave3.json"
+  ],
+  "steps": [
+    {
+      "type": "databricks_run_now",
+      "run_id": 50001,
+      "job_id": 1002,
+      "result_state": "SUCCESS",
+      "duration_ms": 401
+    }
+  ],
+  "injected_faults": [
+    "MART_DAILY_SALES"
+  ],
+  "retries": {
+    "MART_DAILY_SALES": 1
+  },
+  "databricks_run": {
+    "run_id": 50001,
+    "job_id": 1002,
+    "run_name": "talend_migration_wave3",
+    "trigger": "PERIODIC",
+    "job_parameters": {
+      "load_date": "2026-12-01"
+    },
+    "start_time": "2026-12-15T05:30:20.683Z",
+    "end_time": "2026-12-15T05:30:21.084Z",
+    "run_duration_ms": 401,
+    "state": {
+      "life_cycle_state": "TERMINATED",
+      "result_state": "SUCCESS"
+    },
+    "tasks": [
+      {
+        "task_key": "STG_CUSTOMERS",
+        "depends_on": [],
+        "result_state": "SUCCESS",
+        "attempts": [
+          {
+            "attempt": 0,
+            "start_time": "2026-12-15T05:30:20.685Z",
+            "result_state": "SUCCESS",
+            "statements": 2,
+            "log": [],
+            "duration_ms": 63
+          }
+        ],
+        "retries": 0
+      },
+      {
+        "task_key": "STG_PRODUCTS",
+        "depends_on": [],
+        "result_state": "SUCCESS",
+        "attempts": [
+          {
+            "attempt": 0,
+            "start_time": "2026-12-15T05:30:20.686Z",
+            "result_state": "SUCCESS",
+            "statements": 2,
+            "log": [],
+            "duration_ms": 152
+          }
+        ],
+        "retries": 0
+      },
+      {
+        "task_key": "STG_ORDERS",
+        "depends_on": [],
+        "result_state": "SUCCESS",
+        "attempts": [
+          {
+            "attempt": 0,
+            "start_time": "2026-12-15T05:30:20.686Z",
+            "result_state": "SUCCESS",
+            "statements": 2,
+            "log": [],
+            "duration_ms": 36
+          }
+        ],
+        "retries": 0
+      },
+      {
+        "task_key": "STG_ORDER_ITEMS",
+        "depends_on": [],
+        "result_state": "SUCCESS",
+        "attempts": [
+          {
+            "attempt": 0,
+            "start_time": "2026-12-15T05:30:20.687Z",
+            "result_state": "SUCCESS",
+            "statements": 2,
+            "log": [],
+            "duration_ms": 209
+          }
+        ],
+        "retries": 0
+      },
+      {
+        "task_key": "INT_ORDER_LINES",
+        "depends_on": [
+          "STG_ORDERS",
+          "STG_ORDER_ITEMS",
+          "STG_PRODUCTS"
+        ],
+        "result_state": "SUCCESS",
+        "attempts": [
+          {
+            "attempt": 0,
+            "start_time": "2026-12-15T05:30:20.898Z",
+            "result_state": "SUCCESS",
+            "statements": 2,
+            "log": [],
+            "duration_ms": 35
+          }
+        ],
+        "retries": 0
+      },
+      {
+        "task_key": "INT_CUSTOMER_ORDERS",
+        "depends_on": [
+          "STG_CUSTOMERS",
+          "STG_ORDERS"
+        ],
+        "result_state": "SUCCESS",
+        "attempts": [
+          {
+            "attempt": 0,
+            "start_time": "2026-12-15T05:30:20.756Z",
+            "result_state": "SUCCESS",
+            "statements": 3,
+            "log": [],
+            "duration_ms": 39
+          }
+        ],
+        "retries": 0
+      },
+      {
+        "task_key": "MART_DAILY_SALES",
+        "depends_on": [
+          "INT_ORDER_LINES"
+        ],
+        "result_state": "SUCCESS",
+        "attempts": [
+          {
+            "attempt": 0,
+            "start_time": "2026-12-15T05:30:20.938Z",
+            "result_state": "FAILED",
+            "error": "TransientSnowflakeError: 250001 (08001): Failed to connect to DB: acme-eu1.snowflakecomputing.com:443 (injected transient fault)",
+            "duration_ms": 20
+          },
+          {
+            "attempt": 1,
+            "start_time": "2026-12-15T05:30:21.008Z",
+            "result_state": "SUCCESS",
+            "statements": 2,
+            "log": [],
+            "duration_ms": 27
+          }
+        ],
+        "retries": 1
+      },
+      {
+        "task_key": "MART_CUSTOMER_LTV",
+        "depends_on": [
+          "INT_CUSTOMER_ORDERS",
+          "INT_ORDER_LINES",
+          "STG_CUSTOMERS"
+        ],
+        "result_state": "SUCCESS",
+        "attempts": [
+          {
+            "attempt": 0,
+            "start_time": "2026-12-15T05:30:20.938Z",
+            "result_state": "SUCCESS",
+            "statements": 2,
+            "log": [],
+            "duration_ms": 29
+          }
+        ],
+        "retries": 0
+      },
+      {
+        "task_key": "RPT_EXEC_SUMMARY",
+        "depends_on": [
+          "MART_CUSTOMER_LTV",
+          "MART_DAILY_SALES"
+        ],
+        "result_state": "SUCCESS",
+        "attempts": [
+          {
+            "attempt": 0,
+            "start_time": "2026-12-15T05:30:21.039Z",
+            "result_state": "SUCCESS",
+            "statements": 2,
+            "log": [
+              "AUDIT job=RPT_EXEC_SUMMARY load_date=2026-12-01 rows=4"
+            ],
+            "duration_ms": 26
+          }
+        ],
+        "retries": 0
+      }
+    ]
+  },
+  "talend_log": [],
+  "e2e_reconcile": "out/recon/wave3_e2e.json",
+  "e2e_ok": true,
+  "e2e_failing_set": [],
+  "still_on_talend": []
+}

@@ -1,0 +1,164 @@
+{
+  "entry_job": "MASTER_NIGHTLY",
+  "min_wave": 2,
+  "waves": [
+    {
+      "wave": 1,
+      "jobs": [
+        "STG_CUSTOMERS",
+        "STG_PRODUCTS",
+        "STG_ORDERS",
+        "STG_ORDER_ITEMS"
+      ],
+      "tables": [
+        "STG_CUSTOMERS",
+        "STG_PRODUCTS",
+        "STG_ORDERS",
+        "STG_ORDER_ITEMS"
+      ],
+      "depths": [
+        0
+      ],
+      "upstream_tables": [
+        "RAW_CUSTOMERS",
+        "RAW_ORDERS",
+        "RAW_ORDER_ITEMS",
+        "RAW_PRODUCTS"
+      ],
+      "upstream_waves": [],
+      "risks": [
+        {
+          "type": "context_in_sql",
+          "param": "load_date",
+          "default": "2026-12-01",
+          "mitigation": "{{x}} + --param x={{job.parameters.x}}; fixed date default should become {{job.trigger.time.iso_date}} at go-live",
+          "job": "STG_ORDERS"
+        }
+      ],
+      "final": false,
+      "entry_criteria": [
+        "framework and baseline on base branch",
+        "rebuilt databases reconcile to baseline",
+        "upstream tables owned by migrated waves or source tables: RAW_CUSTOMERS, RAW_ORDERS, RAW_ORDER_ITEMS, RAW_PRODUCTS"
+      ],
+      "cutover": {
+        "mode": "hybrid",
+        "detail": "MASTER_NIGHTLY calls Databricks run-now on talend_migration_wave1 (waves 1..1) and keeps tRunJobs only for: INT_ORDER_LINES, INT_CUSTOMER_ORDERS, MART_DAILY_SALES, MART_CUSTOMER_LTV, RPT_EXEC_SUMMARY"
+      },
+      "talend_remaining_after": [
+        "INT_ORDER_LINES",
+        "INT_CUSTOMER_ORDERS",
+        "MART_DAILY_SALES",
+        "MART_CUSTOMER_LTV",
+        "RPT_EXEC_SUMMARY"
+      ]
+    },
+    {
+      "wave": 2,
+      "jobs": [
+        "INT_ORDER_LINES",
+        "INT_CUSTOMER_ORDERS"
+      ],
+      "tables": [
+        "INT_ORDER_LINES",
+        "INT_CUSTOMER_ORDERS"
+      ],
+      "depths": [
+        1
+      ],
+      "upstream_tables": [
+        "STG_CUSTOMERS",
+        "STG_ORDERS",
+        "STG_ORDER_ITEMS",
+        "STG_PRODUCTS"
+      ],
+      "upstream_waves": [
+        1
+      ],
+      "risks": [],
+      "final": false,
+      "entry_criteria": [
+        "base branch contains frozen waves 1..1",
+        "previous wave cut over and reconciled end to end",
+        "upstream tables owned by migrated waves or source tables: STG_CUSTOMERS, STG_ORDERS, STG_ORDER_ITEMS, STG_PRODUCTS"
+      ],
+      "cutover": {
+        "mode": "hybrid",
+        "detail": "MASTER_NIGHTLY calls Databricks run-now on talend_migration_wave2 (waves 1..2) and keeps tRunJobs only for: MART_DAILY_SALES, MART_CUSTOMER_LTV, RPT_EXEC_SUMMARY"
+      },
+      "talend_remaining_after": [
+        "MART_DAILY_SALES",
+        "MART_CUSTOMER_LTV",
+        "RPT_EXEC_SUMMARY"
+      ]
+    },
+    {
+      "wave": 3,
+      "jobs": [
+        "MART_DAILY_SALES",
+        "MART_CUSTOMER_LTV",
+        "RPT_EXEC_SUMMARY"
+      ],
+      "tables": [
+        "MART_DAILY_SALES",
+        "MART_CUSTOMER_LTV",
+        "RPT_EXEC_SUMMARY"
+      ],
+      "depths": [
+        2,
+        3
+      ],
+      "upstream_tables": [
+        "INT_CUSTOMER_ORDERS",
+        "INT_ORDER_LINES",
+        "STG_CUSTOMERS"
+      ],
+      "upstream_waves": [
+        1,
+        2
+      ],
+      "risks": [
+        {
+          "type": "grant_in_sql",
+          "statement": "GRANT SELECT ON TABLE MART_DAILY_SALES TO ROLE ANALYST",
+          "mitigation": "kept (no-op in sim); move to IaC at go-live",
+          "job": "MART_DAILY_SALES"
+        },
+        {
+          "type": "unhandled_component",
+          "component": "tJava",
+          "name": "tJava_1",
+          "detail": "System.out.println(\"AUDIT job=\" + jobName + \" load_date=\" + context.load_date + \" rows=\" + ((Integer)globalMap.get(\"tSnowflakeRow_1_NB_LINE\")));",
+          "mitigation": "tJava audit print -> runner --audit",
+          "job": "RPT_EXEC_SUMMARY"
+        },
+        {
+          "type": "context_in_sql",
+          "param": "load_date",
+          "default": "2026-12-01",
+          "mitigation": "{{x}} + --param x={{job.parameters.x}}; fixed date default should become {{job.trigger.time.iso_date}} at go-live",
+          "job": "RPT_EXEC_SUMMARY"
+        }
+      ],
+      "final": true,
+      "entry_criteria": [
+        "base branch contains frozen waves 1..2",
+        "previous wave cut over and reconciled end to end",
+        "upstream tables owned by migrated waves or source tables: INT_CUSTOMER_ORDERS, INT_ORDER_LINES, STG_CUSTOMERS"
+      ],
+      "cutover": {
+        "mode": "final",
+        "detail": "Databricks job talend_migration_wave3 (all waves) takes the schedule; Talend trigger on MASTER_NIGHTLY disabled"
+      },
+      "talend_remaining_after": []
+    }
+  ],
+  "not_migrated": [
+    "LEGACY_CLEANUP"
+  ],
+  "schedule": {
+    "job": "MASTER_NIGHTLY",
+    "cron_quartz": "0 30 2 * * ?",
+    "timezone": "Europe/Amsterdam"
+  }
+}

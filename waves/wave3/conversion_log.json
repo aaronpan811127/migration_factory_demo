@@ -1,0 +1,162 @@
+{
+  "wave": 3,
+  "converter": "waves/wave3/convert.py",
+  "converter_sha256": "2e5c10fdbfbeb6cd50ac3a1933dd71474f84c7953d84eb3cc5203d294432a29a",
+  "jobs": [
+    {
+      "job": "MART_DAILY_SALES",
+      "components": [
+        "tSnowflakeConnection",
+        "tSnowflakeRow",
+        "tSnowflakeRow",
+        "tSnowflakeClose"
+      ],
+      "handled": [
+        "tSnowflakeConnection",
+        "tSnowflakeRow",
+        "tSnowflakeRow",
+        "tSnowflakeClose"
+      ],
+      "sql_file": "waves/wave3/sql/MART_DAILY_SALES.sql",
+      "statements": 2,
+      "params": [],
+      "audit": false,
+      "depends_on": [
+        "INT_ORDER_LINES"
+      ]
+    },
+    {
+      "job": "MART_CUSTOMER_LTV",
+      "components": [
+        "tSnowflakeConnection",
+        "tSnowflakeRow",
+        "tSnowflakeClose"
+      ],
+      "handled": [
+        "tSnowflakeConnection",
+        "tSnowflakeRow",
+        "tSnowflakeClose"
+      ],
+      "sql_file": "waves/wave3/sql/MART_CUSTOMER_LTV.sql",
+      "statements": 1,
+      "params": [],
+      "audit": false,
+      "depends_on": [
+        "INT_CUSTOMER_ORDERS",
+        "INT_ORDER_LINES",
+        "STG_CUSTOMERS"
+      ]
+    },
+    {
+      "job": "RPT_EXEC_SUMMARY",
+      "components": [
+        "tSnowflakeConnection",
+        "tSnowflakeRow",
+        "tJava",
+        "tSnowflakeClose"
+      ],
+      "handled": [
+        "tSnowflakeConnection",
+        "tSnowflakeRow",
+        "tJava",
+        "tSnowflakeClose"
+      ],
+      "sql_file": "waves/wave3/sql/RPT_EXEC_SUMMARY.sql",
+      "statements": 1,
+      "params": [
+        "load_date"
+      ],
+      "audit": true,
+      "depends_on": [
+        "MART_CUSTOMER_LTV",
+        "MART_DAILY_SALES"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "name": "sql_not_empty",
+      "ok": true,
+      "job": "MART_DAILY_SALES",
+      "detail": "empty SQL file"
+    },
+    {
+      "name": "no_talend_syntax",
+      "ok": true,
+      "job": "MART_DAILY_SALES",
+      "detail": ""
+    },
+    {
+      "name": "params_declared",
+      "ok": true,
+      "job": "MART_DAILY_SALES",
+      "detail": ""
+    },
+    {
+      "name": "depends_on_matches_lineage",
+      "ok": true,
+      "job": "MART_DAILY_SALES",
+      "detail": ""
+    },
+    {
+      "name": "sql_not_empty",
+      "ok": true,
+      "job": "MART_CUSTOMER_LTV",
+      "detail": "empty SQL file"
+    },
+    {
+      "name": "no_talend_syntax",
+      "ok": true,
+      "job": "MART_CUSTOMER_LTV",
+      "detail": ""
+    },
+    {
+      "name": "params_declared",
+      "ok": true,
+      "job": "MART_CUSTOMER_LTV",
+      "detail": ""
+    },
+    {
+      "name": "depends_on_matches_lineage",
+      "ok": true,
+      "job": "MART_CUSTOMER_LTV",
+      "detail": ""
+    },
+    {
+      "name": "sql_not_empty",
+      "ok": true,
+      "job": "RPT_EXEC_SUMMARY",
+      "detail": "empty SQL file"
+    },
+    {
+      "name": "no_talend_syntax",
+      "ok": true,
+      "job": "RPT_EXEC_SUMMARY",
+      "detail": ""
+    },
+    {
+      "name": "params_declared",
+      "ok": true,
+      "job": "RPT_EXEC_SUMMARY",
+      "detail": ""
+    },
+    {
+      "name": "depends_on_matches_lineage",
+      "ok": true,
+      "job": "RPT_EXEC_SUMMARY",
+      "detail": ""
+    },
+    {
+      "name": "tjava_audit_mapped",
+      "ok": true,
+      "job": "RPT_EXEC_SUMMARY",
+      "detail": ""
+    }
+  ],
+  "frozen_sources": [
+    "databricks/frozen/wave1/tasks.json",
+    "databricks/frozen/wave2/tasks.json"
+  ],
+  "ok": true,
+  "tasks": 9
+}

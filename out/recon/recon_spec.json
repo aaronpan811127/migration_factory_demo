@@ -1,0 +1,359 @@
+{
+  "version": 1,
+  "levels": {
+    "L0": "structure: table exists; column names and normalized types match",
+    "L1": "volume: row count matches",
+    "L2": "profile: per column nulls, distinct; numeric sum/min/max; date min/max",
+    "L3": "content: sorted-row sha256; on mismatch key-level diff (missing/extra/changed, 20 samples)",
+    "L4": "idempotency: a second run gives identical L3 results",
+    "L5": "conservation: lineage rules between tables (optional)"
+  },
+  "max_attempts": 3,
+  "max_samples": 20,
+  "tables": [
+    {
+      "table": "STG_CUSTOMERS",
+      "job": "STG_CUSTOMERS",
+      "owning_wave": 1,
+      "lineage_order": 0,
+      "upstream_tables": [
+        "RAW_CUSTOMERS"
+      ],
+      "keys": [
+        "customer_id"
+      ],
+      "key_source": "declared_unique",
+      "levels": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "tolerances": {
+        "numeric": "exact",
+        "float_rel": 1e-09,
+        "row_order": "ignored"
+      },
+      "conservation": [],
+      "context_params": {},
+      "context_columns": []
+    },
+    {
+      "table": "STG_PRODUCTS",
+      "job": "STG_PRODUCTS",
+      "owning_wave": 1,
+      "lineage_order": 1,
+      "upstream_tables": [
+        "RAW_PRODUCTS"
+      ],
+      "keys": [
+        "product_id"
+      ],
+      "key_source": "declared_unique",
+      "levels": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "tolerances": {
+        "numeric": "exact",
+        "float_rel": 1e-09,
+        "row_order": "ignored"
+      },
+      "conservation": [],
+      "context_params": {},
+      "context_columns": []
+    },
+    {
+      "table": "STG_ORDERS",
+      "job": "STG_ORDERS",
+      "owning_wave": 1,
+      "lineage_order": 2,
+      "upstream_tables": [
+        "RAW_ORDERS"
+      ],
+      "keys": [
+        "order_id"
+      ],
+      "key_source": "declared_unique",
+      "levels": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "tolerances": {
+        "numeric": "exact",
+        "float_rel": 1e-09,
+        "row_order": "ignored"
+      },
+      "conservation": [],
+      "context_params": {
+        "load_date": "2026-12-01"
+      },
+      "context_columns": [
+        "order_date"
+      ]
+    },
+    {
+      "table": "STG_ORDER_ITEMS",
+      "job": "STG_ORDER_ITEMS",
+      "owning_wave": 1,
+      "lineage_order": 3,
+      "upstream_tables": [
+        "RAW_ORDER_ITEMS"
+      ],
+      "keys": [
+        "order_id",
+        "line_no"
+      ],
+      "key_source": "declared_unique",
+      "levels": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "tolerances": {
+        "numeric": "exact",
+        "float_rel": 1e-09,
+        "row_order": "ignored"
+      },
+      "conservation": [],
+      "context_params": {},
+      "context_columns": []
+    },
+    {
+      "table": "INT_ORDER_LINES",
+      "job": "INT_ORDER_LINES",
+      "owning_wave": 2,
+      "lineage_order": 4,
+      "upstream_tables": [
+        "STG_ORDERS",
+        "STG_ORDER_ITEMS",
+        "STG_PRODUCTS"
+      ],
+      "keys": [
+        "order_id",
+        "line_no"
+      ],
+      "key_source": "declared_unique",
+      "levels": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "tolerances": {
+        "numeric": "exact",
+        "float_rel": 1e-09,
+        "row_order": "ignored"
+      },
+      "conservation": [
+        {
+          "name": "order_lines_le_items",
+          "table": "INT_ORDER_LINES",
+          "type": "count_le",
+          "left": {
+            "table": "INT_ORDER_LINES",
+            "expr": "COUNT(*)"
+          },
+          "right": {
+            "table": "STG_ORDER_ITEMS",
+            "expr": "COUNT(*)"
+          },
+          "tolerance": {
+            "abs": 0
+          }
+        }
+      ],
+      "context_params": {},
+      "context_columns": []
+    },
+    {
+      "table": "INT_CUSTOMER_ORDERS",
+      "job": "INT_CUSTOMER_ORDERS",
+      "owning_wave": 2,
+      "lineage_order": 5,
+      "upstream_tables": [
+        "STG_CUSTOMERS",
+        "STG_ORDERS"
+      ],
+      "keys": [
+        "customer_id"
+      ],
+      "key_source": "group_by",
+      "levels": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "tolerances": {
+        "numeric": "exact",
+        "float_rel": 1e-09,
+        "row_order": "ignored"
+      },
+      "conservation": [],
+      "context_params": {},
+      "context_columns": []
+    },
+    {
+      "table": "MART_DAILY_SALES",
+      "job": "MART_DAILY_SALES",
+      "owning_wave": 3,
+      "lineage_order": 6,
+      "upstream_tables": [
+        "INT_ORDER_LINES"
+      ],
+      "keys": [
+        "order_date",
+        "category"
+      ],
+      "key_source": "group_by",
+      "levels": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "tolerances": {
+        "numeric": "exact",
+        "float_rel": 1e-09,
+        "row_order": "ignored"
+      },
+      "conservation": [
+        {
+          "name": "daily_sales_units_eq_order_lines",
+          "table": "MART_DAILY_SALES",
+          "type": "sum_eq",
+          "left": {
+            "table": "MART_DAILY_SALES",
+            "expr": "SUM(units)"
+          },
+          "right": {
+            "table": "INT_ORDER_LINES",
+            "expr": "SUM(quantity)"
+          },
+          "tolerance": {
+            "abs": 0
+          }
+        },
+        {
+          "name": "daily_sales_revenue_eq_order_lines",
+          "table": "MART_DAILY_SALES",
+          "type": "sum_eq",
+          "left": {
+            "table": "MART_DAILY_SALES",
+            "expr": "SUM(revenue)"
+          },
+          "right": {
+            "table": "INT_ORDER_LINES",
+            "expr": "SUM(line_amount)"
+          },
+          "tolerance": {
+            "abs": 0,
+            "abs_per_left_row": 0.005,
+            "why": "each MART row is ROUND(...,2) of its group, so rounding can drift by <= 0.005 per row"
+          }
+        }
+      ],
+      "context_params": {},
+      "context_columns": []
+    },
+    {
+      "table": "MART_CUSTOMER_LTV",
+      "job": "MART_CUSTOMER_LTV",
+      "owning_wave": 3,
+      "lineage_order": 7,
+      "upstream_tables": [
+        "INT_CUSTOMER_ORDERS",
+        "INT_ORDER_LINES",
+        "STG_CUSTOMERS"
+      ],
+      "keys": [
+        "customer_id",
+        "country",
+        "segment",
+        "order_count"
+      ],
+      "key_source": "group_by",
+      "levels": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "tolerances": {
+        "numeric": "exact",
+        "float_rel": 1e-09,
+        "row_order": "ignored"
+      },
+      "conservation": [],
+      "context_params": {},
+      "context_columns": []
+    },
+    {
+      "table": "RPT_EXEC_SUMMARY",
+      "job": "RPT_EXEC_SUMMARY",
+      "owning_wave": 3,
+      "lineage_order": 8,
+      "upstream_tables": [
+        "MART_CUSTOMER_LTV",
+        "MART_DAILY_SALES"
+      ],
+      "keys": [
+        "category"
+      ],
+      "key_source": "group_by",
+      "levels": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "tolerances": {
+        "numeric": "exact",
+        "float_rel": 1e-09,
+        "row_order": "ignored"
+      },
+      "conservation": [
+        {
+          "name": "exec_summary_orders_eq_daily_sales",
+          "table": "RPT_EXEC_SUMMARY",
+          "type": "sum_eq",
+          "left": {
+            "table": "RPT_EXEC_SUMMARY",
+            "expr": "SUM(orders)"
+          },
+          "right": {
+            "table": "MART_DAILY_SALES",
+            "expr": "SUM(orders)"
+          },
+          "tolerance": {
+            "abs": 0
+          }
+        }
+      ],
+      "context_params": {
+        "load_date": "2026-12-01"
+      },
+      "context_columns": [
+        "report_date"
+      ]
+    }
+  ]
+}

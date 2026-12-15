@@ -1,0 +1,157 @@
+{
+  "db": "/home/sandbox-agent/workspace/wave2/migration_factory_demo/sim/prod_snowflake.db",
+  "mode": "rebuild",
+  "tables": [
+    {
+      "table": "STG_CUSTOMERS",
+      "owning_wave": 1,
+      "status": "pass",
+      "levels": {
+        "L0": "pass",
+        "L1": "pass",
+        "L2": "pass",
+        "L3": "pass",
+        "L4": "skipped_no_rerun"
+      },
+      "l2_only": false
+    },
+    {
+      "table": "STG_PRODUCTS",
+      "owning_wave": 1,
+      "status": "pass",
+      "levels": {
+        "L0": "pass",
+        "L1": "pass",
+        "L2": "pass",
+        "L3": "pass",
+        "L4": "skipped_no_rerun"
+      },
+      "l2_only": false
+    },
+    {
+      "table": "STG_ORDERS",
+      "owning_wave": 1,
+      "status": "pass",
+      "levels": {
+        "L0": "pass",
+        "L1": "pass",
+        "L2": "pass",
+        "L3": "pass",
+        "L4": "skipped_no_rerun"
+      },
+      "l2_only": false
+    },
+    {
+      "table": "STG_ORDER_ITEMS",
+      "owning_wave": 1,
+      "status": "pass",
+      "levels": {
+        "L0": "pass",
+        "L1": "pass",
+        "L2": "pass",
+        "L3": "pass",
+        "L4": "skipped_no_rerun"
+      },
+      "l2_only": false
+    },
+    {
+      "table": "INT_ORDER_LINES",
+      "owning_wave": 2,
+      "status": "pass",
+      "levels": {
+        "L0": "pass",
+        "L1": "pass",
+        "L2": "pass",
+        "L3": "pass",
+        "L4": "skipped_no_rerun",
+        "L5": "pass"
+      },
+      "l2_only": false
+    },
+    {
+      "table": "INT_CUSTOMER_ORDERS",
+      "owning_wave": 2,
+      "status": "pass",
+      "levels": {
+        "L0": "pass",
+        "L1": "pass",
+        "L2": "pass",
+        "L3": "pass",
+        "L4": "skipped_no_rerun"
+      },
+      "l2_only": false
+    },
+    {
+      "table": "MART_DAILY_SALES",
+      "owning_wave": 3,
+      "status": "pass",
+      "levels": {
+        "L0": "pass",
+        "L1": "pass",
+        "L2": "pass",
+        "L3": "pass",
+        "L4": "skipped_no_rerun",
+        "L5": "pass"
+      },
+      "l2_only": false
+    },
+    {
+      "table": "MART_CUSTOMER_LTV",
+      "owning_wave": 3,
+      "status": "pass",
+      "levels": {
+        "L0": "pass",
+        "L1": "pass",
+        "L2": "pass",
+        "L3": "pass",
+        "L4": "skipped_no_rerun"
+      },
+      "l2_only": false
+    },
+    {
+      "table": "RPT_EXEC_SUMMARY",
+      "owning_wave": 3,
+      "status": "pass",
+      "levels": {
+        "L0": "pass",
+        "L1": "pass",
+        "L2": "pass",
+        "L3": "pass",
+        "L4": "skipped_no_rerun",
+        "L5": "pass"
+      },
+      "l2_only": false
+    }
+  ],
+  "unknown_tables": [],
+  "failures": [],
+  "failing_set": [],
+  "failing_count": 0,
+  "self_correctable_next": false,
+  "progress_vs_previous": null,
+  "ok": true,
+  "rebuild": {
+    "source": "gen_estate",
+    "raw_ok": true,
+    "steps": [
+      {
+        "type": "databricks_replay",
+        "waves": [
+          1
+        ],
+        "result_state": "SUCCESS",
+        "tasks": 4
+      },
+      {
+        "type": "talend",
+        "jobs": [
+          "INT_ORDER_LINES",
+          "INT_CUSTOMER_ORDERS",
+          "MART_DAILY_SALES",
+          "MART_CUSTOMER_LTV",
+          "RPT_EXEC_SUMMARY"
+        ]
+      }
+    ]
+  }
+}

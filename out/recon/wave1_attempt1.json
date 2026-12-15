@@ -1,0 +1,66 @@
+{
+  "db": "/tmp/tmpfmytzoa6/run1.db",
+  "mode": "wave",
+  "tables": [
+    {
+      "table": "STG_CUSTOMERS",
+      "owning_wave": 1,
+      "status": "pass",
+      "levels": {
+        "L0": "pass",
+        "L1": "pass",
+        "L2": "pass",
+        "L3": "pass",
+        "L4": "pass"
+      },
+      "l2_only": false
+    },
+    {
+      "table": "STG_PRODUCTS",
+      "owning_wave": 1,
+      "status": "pass",
+      "levels": {
+        "L0": "pass",
+        "L1": "pass",
+        "L2": "pass",
+        "L3": "pass",
+        "L4": "pass"
+      },
+      "l2_only": false
+    },
+    {
+      "table": "STG_ORDERS",
+      "owning_wave": 1,
+      "status": "pass",
+      "levels": {
+        "L0": "pass",
+        "L1": "pass",
+        "L2": "pass",
+        "L3": "pass",
+        "L4": "pass"
+      },
+      "l2_only": false
+    },
+    {
+      "table": "STG_ORDER_ITEMS",
+      "owning_wave": 1,
+      "status": "pass",
+      "levels": {
+        "L0": "pass",
+        "L1": "pass",
+        "L2": "pass",
+        "L3": "pass",
+        "L4": "pass"
+      },
+      "l2_only": false
+    }
+  ],
+  "unknown_tables": [],
+  "failures": [],
+  "failing_set": [],
+  "failing_count": 0,
+  "self_correctable_next": false,
+  "progress_vs_previous": null,
+  "ok": true,
+  "attempt": 1
+}

@@ -1,0 +1,404 @@
+{
+  "generated_at": "2026-12-15T05:13:18+00:00",
+  "entry_job": "MASTER_NIGHTLY",
+  "sequence": [
+    "STG_CUSTOMERS",
+    "STG_PRODUCTS",
+    "STG_ORDERS",
+    "STG_ORDER_ITEMS",
+    "INT_ORDER_LINES",
+    "INT_CUSTOMER_ORDERS",
+    "MART_DAILY_SALES",
+    "MART_CUSTOMER_LTV",
+    "RPT_EXEC_SUMMARY"
+  ],
+  "context": {
+    "load_date": "2026-12-01"
+  },
+  "source_tables": {
+    "RAW_CUSTOMERS": {
+      "table": "RAW_CUSTOMERS",
+      "exists": true,
+      "row_count": 342,
+      "columns": [
+        [
+          "customer_id",
+          "INT"
+        ],
+        [
+          "country",
+          "TEXT"
+        ],
+        [
+          "segment",
+          "TEXT"
+        ],
+        [
+          "signup_date",
+          "TEXT"
+        ],
+        [
+          "is_test",
+          "INT"
+        ],
+        [
+          "updated_at",
+          "TEXT"
+        ]
+      ],
+      "sha256": "6f29e51a4a4d1cbe4c36ddd45fb841cd53e71907aa3f3e9a6b65b71d2a24d880"
+    },
+    "RAW_ORDERS": {
+      "table": "RAW_ORDERS",
+      "exists": true,
+      "row_count": 2500,
+      "columns": [
+        [
+          "order_id",
+          "INT"
+        ],
+        [
+          "customer_id",
+          "INT"
+        ],
+        [
+          "order_date",
+          "TEXT"
+        ],
+        [
+          "status",
+          "TEXT"
+        ]
+      ],
+      "sha256": "b9a8040ed4ee24615487aff31786a3b020c689e33e33809ee5429e727dd62e0f"
+    },
+    "RAW_ORDER_ITEMS": {
+      "table": "RAW_ORDER_ITEMS",
+      "exists": true,
+      "row_count": 6265,
+      "columns": [
+        [
+          "order_id",
+          "INT"
+        ],
+        [
+          "line_no",
+          "INT"
+        ],
+        [
+          "product_id",
+          "INT"
+        ],
+        [
+          "quantity",
+          "INT"
+        ],
+        [
+          "unit_price",
+          "REAL"
+        ],
+        [
+          "discount",
+          "REAL"
+        ]
+      ],
+      "sha256": "6695c5cf83fa0e9f213e8680bc7a2010f2623a8543f9b3db3aa7c1179b7cb4a0"
+    },
+    "RAW_PRODUCTS": {
+      "table": "RAW_PRODUCTS",
+      "exists": true,
+      "row_count": 60,
+      "columns": [
+        [
+          "product_id",
+          "INT"
+        ],
+        [
+          "category",
+          "TEXT"
+        ],
+        [
+          "list_price",
+          "REAL"
+        ],
+        [
+          "active",
+          "INT"
+        ]
+      ],
+      "sha256": "07582a686261957ca440949f2c79ba36f6188c71f1f56a7a74bf1c51bf602c55"
+    }
+  },
+  "tables": {
+    "STG_CUSTOMERS": {
+      "table": "STG_CUSTOMERS",
+      "exists": true,
+      "row_count": 295,
+      "columns": [
+        [
+          "customer_id",
+          "INT"
+        ],
+        [
+          "country",
+          "ANY"
+        ],
+        [
+          "segment",
+          "TEXT"
+        ],
+        [
+          "signup_date",
+          "TEXT"
+        ]
+      ],
+      "sha256": "b0683f13896337c8ab32f752460d1fd6b1b912d47059995e2d00a3067c3dabaf"
+    },
+    "STG_PRODUCTS": {
+      "table": "STG_PRODUCTS",
+      "exists": true,
+      "row_count": 57,
+      "columns": [
+        [
+          "product_id",
+          "INT"
+        ],
+        [
+          "category",
+          "TEXT"
+        ],
+        [
+          "list_price",
+          "ANY"
+        ]
+      ],
+      "sha256": "72713b3dcd39b37048910d8c8dbec98875a7efbaaf3730272ceeabe791faf848"
+    },
+    "STG_ORDERS": {
+      "table": "STG_ORDERS",
+      "exists": true,
+      "row_count": 1688,
+      "columns": [
+        [
+          "order_id",
+          "INT"
+        ],
+        [
+          "customer_id",
+          "INT"
+        ],
+        [
+          "order_date",
+          "TEXT"
+        ],
+        [
+          "status",
+          "TEXT"
+        ]
+      ],
+      "sha256": "475aa001c574404d005489a1932464e444655702c710b18e8541584f79dae71a"
+    },
+    "STG_ORDER_ITEMS": {
+      "table": "STG_ORDER_ITEMS",
+      "exists": true,
+      "row_count": 5153,
+      "columns": [
+        [
+          "order_id",
+          "INT"
+        ],
+        [
+          "line_no",
+          "INT"
+        ],
+        [
+          "product_id",
+          "INT"
+        ],
+        [
+          "quantity",
+          "INT"
+        ],
+        [
+          "unit_price",
+          "REAL"
+        ],
+        [
+          "discount",
+          "ANY"
+        ]
+      ],
+      "sha256": "01a0165cfcfb2e000a20c3b301025aec5602988572d993d25a40354a167d980a"
+    },
+    "INT_ORDER_LINES": {
+      "table": "INT_ORDER_LINES",
+      "exists": true,
+      "row_count": 3277,
+      "columns": [
+        [
+          "order_id",
+          "INT"
+        ],
+        [
+          "customer_id",
+          "INT"
+        ],
+        [
+          "order_date",
+          "TEXT"
+        ],
+        [
+          "line_no",
+          "INT"
+        ],
+        [
+          "product_id",
+          "INT"
+        ],
+        [
+          "category",
+          "TEXT"
+        ],
+        [
+          "quantity",
+          "INT"
+        ],
+        [
+          "line_amount",
+          "ANY"
+        ]
+      ],
+      "sha256": "56e2f328ffd1f4933b251832aef829394ce9212a8d578ff2f5a2ea4966f5854e"
+    },
+    "INT_CUSTOMER_ORDERS": {
+      "table": "INT_CUSTOMER_ORDERS",
+      "exists": true,
+      "row_count": 294,
+      "columns": [
+        [
+          "customer_id",
+          "INT"
+        ],
+        [
+          "order_count",
+          "INT"
+        ],
+        [
+          "first_order_date",
+          "TEXT"
+        ],
+        [
+          "last_order_date",
+          "TEXT"
+        ]
+      ],
+      "sha256": "14b76a7f40beebd81d8472b2b5d7f3b84d0f3a480bd1354a661f13705e660644"
+    },
+    "MART_DAILY_SALES": {
+      "table": "MART_DAILY_SALES",
+      "exists": true,
+      "row_count": 124,
+      "columns": [
+        [
+          "order_date",
+          "TEXT"
+        ],
+        [
+          "category",
+          "TEXT"
+        ],
+        [
+          "orders",
+          "ANY"
+        ],
+        [
+          "units",
+          "ANY"
+        ],
+        [
+          "revenue",
+          "ANY"
+        ]
+      ],
+      "sha256": "815cf6a3b9f5b94e739e06177c4a19abf7cf855f2b524d08fc4da6bce9a3e83a"
+    },
+    "MART_CUSTOMER_LTV": {
+      "table": "MART_CUSTOMER_LTV",
+      "exists": true,
+      "row_count": 294,
+      "columns": [
+        [
+          "customer_id",
+          "INT"
+        ],
+        [
+          "country",
+          "ANY"
+        ],
+        [
+          "segment",
+          "TEXT"
+        ],
+        [
+          "order_count",
+          "INT"
+        ],
+        [
+          "lifetime_value",
+          "ANY"
+        ]
+      ],
+      "sha256": "6af1f962b11d3951769182be5827ad5735b4b1b8a6e7bd7946a7abece2e9e2b3"
+    },
+    "RPT_EXEC_SUMMARY": {
+      "table": "RPT_EXEC_SUMMARY",
+      "exists": true,
+      "row_count": 4,
+      "columns": [
+        [
+          "report_date",
+          "ANY"
+        ],
+        [
+          "category",
+          "TEXT"
+        ],
+        [
+          "orders",
+          "ANY"
+        ],
+        [
+          "revenue",
+          "ANY"
+        ],
+        [
+          "high_value_customers",
+          "ANY"
+        ]
+      ],
+      "sha256": "1679d4780c96ad99435b6cdd5eb400c572d4ebcb0a834e3f930421023d5c7dfa"
+    }
+  },
+  "talend_log": [
+    "talend job=STG_CUSTOMERS status=OK statements=2 0.024s",
+    "talend job=STG_PRODUCTS status=OK statements=2 0.018s",
+    "talend job=STG_ORDERS status=OK statements=2 0.02s",
+    "talend job=STG_ORDER_ITEMS status=OK statements=2 0.022s",
+    "talend job=INT_ORDER_LINES status=OK statements=2 0.027s",
+    "talend job=INT_CUSTOMER_ORDERS status=OK statements=3 0.038s",
+    "talend job=MART_DAILY_SALES status=OK statements=3 0.023s",
+    "talend job=MART_CUSTOMER_LTV status=OK statements=2 0.024s",
+    "AUDIT job=RPT_EXEC_SUMMARY load_date=2026-12-01 rows=4",
+    "talend job=RPT_EXEC_SUMMARY status=OK statements=2 0.019s",
+    "talend job=STG_CUSTOMERS status=OK statements=2 0.024s",
+    "talend job=STG_PRODUCTS status=OK statements=2 0.019s",
+    "talend job=STG_ORDERS status=OK statements=2 0.019s",
+    "talend job=STG_ORDER_ITEMS status=OK statements=2 0.022s",
+    "talend job=INT_ORDER_LINES status=OK statements=2 0.027s",
+    "talend job=INT_CUSTOMER_ORDERS status=OK statements=3 0.038s",
+    "talend job=MART_DAILY_SALES status=OK statements=3 0.021s",
+    "talend job=MART_CUSTOMER_LTV status=OK statements=2 0.022s",
+    "AUDIT job=RPT_EXEC_SUMMARY load_date=2026-12-01 rows=4",
+    "talend job=RPT_EXEC_SUMMARY status=OK statements=2 0.019s"
+  ]
+}

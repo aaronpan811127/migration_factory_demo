@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<talendfile:ProcessType xmlns:xmi="http://www.omg.org/XMI" xmlns:talendfile="platform:/resource/org.talend.model/model/TalendFile.xsd" defaultContext="Default" jobName="ORCH_STAGING">
+  <context confirmationNeeded="false" name="Default">
+  </context>
+  <node componentName="tRunJob" componentVersion="0.102" posX="64" posY="96">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tRunJob_1"/>
+    <elementParameter field="PROCESS_TYPE" name="PROCESS" value="STG_CUSTOMERS"/>
+    <elementParameter field="CHECK" name="TRANSMIT_WHOLE_CONTEXT" value="true"/>
+    <elementParameter field="CHECK" name="DIE_ON_CHILD_ERROR" value="true"/>
+  </node>
+  <node componentName="tRunJob" componentVersion="0.102" posX="224" posY="96">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tRunJob_2"/>
+    <elementParameter field="PROCESS_TYPE" name="PROCESS" value="STG_PRODUCTS"/>
+    <elementParameter field="CHECK" name="TRANSMIT_WHOLE_CONTEXT" value="true"/>
+    <elementParameter field="CHECK" name="DIE_ON_CHILD_ERROR" value="true"/>
+  </node>
+  <node componentName="tRunJob" componentVersion="0.102" posX="384" posY="96">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tRunJob_3"/>
+    <elementParameter field="PROCESS_TYPE" name="PROCESS" value="STG_ORDERS"/>
+    <elementParameter field="CHECK" name="TRANSMIT_WHOLE_CONTEXT" value="true"/>
+    <elementParameter field="CHECK" name="DIE_ON_CHILD_ERROR" value="true"/>
+  </node>
+  <node componentName="tRunJob" componentVersion="0.102" posX="544" posY="96">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tRunJob_4"/>
+    <elementParameter field="PROCESS_TYPE" name="PROCESS" value="STG_ORDER_ITEMS"/>
+    <elementParameter field="CHECK" name="TRANSMIT_WHOLE_CONTEXT" value="true"/>
+    <elementParameter field="CHECK" name="DIE_ON_CHILD_ERROR" value="true"/>
+  </node>
+  <connection connectorName="SUBJOB_OK" label="OnSubjobOk" lineStyle="1" metaname="tRunJob_1" source="tRunJob_1" target="tRunJob_2"/>
+  <connection connectorName="SUBJOB_OK" label="OnSubjobOk" lineStyle="1" metaname="tRunJob_2" source="tRunJob_2" target="tRunJob_3"/>
+  <connection connectorName="SUBJOB_OK" label="OnSubjobOk" lineStyle="1" metaname="tRunJob_3" source="tRunJob_3" target="tRunJob_4"/>
+</talendfile:ProcessType>

@@ -1,0 +1,16 @@
+{
+  "wave": 2,
+  "frozen_at": "2026-12-15T05:22:41+00:00",
+  "jobs": [
+    "INT_ORDER_LINES",
+    "INT_CUSTOMER_ORDERS"
+  ],
+  "converter_sha256": "2e5c10fdbfbeb6cd50ac3a1933dd71474f84c7953d84eb3cc5203d294432a29a",
+  "run_id": 50001,
+  "files": {
+    "convert.py": "2e5c10fdbfbeb6cd50ac3a1933dd71474f84c7953d84eb3cc5203d294432a29a",
+    "sql/INT_CUSTOMER_ORDERS.sql": "f056b70e4cf6fa727c61d7fa443a214fda13be4a206a33f1ef2d9eca708a4e5a",
+    "sql/INT_ORDER_LINES.sql": "db1ab44ac13bce1bb1d5e344b0651bdf0cd01b2c5b964950e22eb1136bb4587b",
+    "tasks.json": "439f35e5d90bcb6da403273e832203b3142865eb72ff6bc1e6826310f6fe923a"
+  }
+}

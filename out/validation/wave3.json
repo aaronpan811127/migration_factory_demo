@@ -1,0 +1,300 @@
+{
+  "wave": 3,
+  "attempt": 1,
+  "ok": true,
+  "static_ok": true,
+  "failed_checks": [],
+  "checks": [
+    {
+      "name": "tasks_exist",
+      "ok": true,
+      "detail": "missing [], extra []"
+    },
+    {
+      "name": "unique_task_keys",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "conversion_self_checks",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "lineage:STG_CUSTOMERS",
+      "ok": true,
+      "detail": "depends_on [] vs lineage []"
+    },
+    {
+      "name": "sql_not_empty:STG_CUSTOMERS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no_talend_syntax:STG_CUSTOMERS",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "params_declared:STG_CUSTOMERS",
+      "ok": true,
+      "detail": "used [], passed [], job params ['load_date']"
+    },
+    {
+      "name": "lineage:STG_PRODUCTS",
+      "ok": true,
+      "detail": "depends_on [] vs lineage []"
+    },
+    {
+      "name": "sql_not_empty:STG_PRODUCTS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no_talend_syntax:STG_PRODUCTS",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "params_declared:STG_PRODUCTS",
+      "ok": true,
+      "detail": "used [], passed [], job params ['load_date']"
+    },
+    {
+      "name": "lineage:STG_ORDERS",
+      "ok": true,
+      "detail": "depends_on [] vs lineage []"
+    },
+    {
+      "name": "sql_not_empty:STG_ORDERS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no_talend_syntax:STG_ORDERS",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "params_declared:STG_ORDERS",
+      "ok": true,
+      "detail": "used ['load_date'], passed ['load_date'], job params ['load_date']"
+    },
+    {
+      "name": "lineage:STG_ORDER_ITEMS",
+      "ok": true,
+      "detail": "depends_on [] vs lineage []"
+    },
+    {
+      "name": "sql_not_empty:STG_ORDER_ITEMS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no_talend_syntax:STG_ORDER_ITEMS",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "params_declared:STG_ORDER_ITEMS",
+      "ok": true,
+      "detail": "used [], passed [], job params ['load_date']"
+    },
+    {
+      "name": "lineage:INT_ORDER_LINES",
+      "ok": true,
+      "detail": "depends_on ['STG_ORDERS', 'STG_ORDER_ITEMS', 'STG_PRODUCTS'] vs lineage ['STG_ORDERS', 'STG_ORDER_ITEMS', 'STG_PRODUCTS']"
+    },
+    {
+      "name": "sql_not_empty:INT_ORDER_LINES",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no_talend_syntax:INT_ORDER_LINES",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "params_declared:INT_ORDER_LINES",
+      "ok": true,
+      "detail": "used [], passed [], job params ['load_date']"
+    },
+    {
+      "name": "lineage:INT_CUSTOMER_ORDERS",
+      "ok": true,
+      "detail": "depends_on ['STG_CUSTOMERS', 'STG_ORDERS'] vs lineage ['STG_CUSTOMERS', 'STG_ORDERS']"
+    },
+    {
+      "name": "sql_not_empty:INT_CUSTOMER_ORDERS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no_talend_syntax:INT_CUSTOMER_ORDERS",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "params_declared:INT_CUSTOMER_ORDERS",
+      "ok": true,
+      "detail": "used [], passed [], job params ['load_date']"
+    },
+    {
+      "name": "lineage:MART_DAILY_SALES",
+      "ok": true,
+      "detail": "depends_on ['INT_ORDER_LINES'] vs lineage ['INT_ORDER_LINES']"
+    },
+    {
+      "name": "sql_not_empty:MART_DAILY_SALES",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no_talend_syntax:MART_DAILY_SALES",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "params_declared:MART_DAILY_SALES",
+      "ok": true,
+      "detail": "used [], passed [], job params ['load_date']"
+    },
+    {
+      "name": "risk_grant_kept:MART_DAILY_SALES",
+      "ok": true,
+      "detail": "GRANT kept in SQL (no-op in sim; IaC at go-live)"
+    },
+    {
+      "name": "lineage:MART_CUSTOMER_LTV",
+      "ok": true,
+      "detail": "depends_on ['INT_CUSTOMER_ORDERS', 'INT_ORDER_LINES', 'STG_CUSTOMERS'] vs lineage ['INT_CUSTOMER_ORDERS', 'INT_ORDER_LINES', 'STG_CUSTOMERS']"
+    },
+    {
+      "name": "sql_not_empty:MART_CUSTOMER_LTV",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no_talend_syntax:MART_CUSTOMER_LTV",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "params_declared:MART_CUSTOMER_LTV",
+      "ok": true,
+      "detail": "used [], passed [], job params ['load_date']"
+    },
+    {
+      "name": "lineage:RPT_EXEC_SUMMARY",
+      "ok": true,
+      "detail": "depends_on ['MART_CUSTOMER_LTV', 'MART_DAILY_SALES'] vs lineage ['MART_CUSTOMER_LTV', 'MART_DAILY_SALES']"
+    },
+    {
+      "name": "sql_not_empty:RPT_EXEC_SUMMARY",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no_talend_syntax:RPT_EXEC_SUMMARY",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "params_declared:RPT_EXEC_SUMMARY",
+      "ok": true,
+      "detail": "used ['load_date'], passed ['load_date'], job params ['load_date']"
+    },
+    {
+      "name": "risk_tjava_audit:RPT_EXEC_SUMMARY",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "schedule_mapped_final",
+      "ok": true,
+      "detail": "{\"quartz_cron_expression\": \"0 30 2 * * ?\", \"timezone_id\": \"Europe/Amsterdam\", \"pause_status\": \"UNPAUSED\"}"
+    },
+    {
+      "name": "frozen_wave1_unchanged",
+      "ok": true,
+      "detail": "changed: []"
+    },
+    {
+      "name": "frozen_wave1_tasks_merged_unchanged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "frozen_wave2_unchanged",
+      "ok": true,
+      "detail": "changed: []"
+    },
+    {
+      "name": "frozen_wave2_tasks_merged_unchanged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "runs_succeeded",
+      "ok": true,
+      "detail": "[{}, {}]"
+    },
+    {
+      "name": "success_wrote_tables",
+      "ok": true,
+      "detail": "empty/missing: []"
+    }
+  ],
+  "runs": [
+    {
+      "run": "run1",
+      "result_state": "SUCCESS",
+      "duration_ms": 250,
+      "tasks": {
+        "STG_CUSTOMERS": "SUCCESS",
+        "STG_PRODUCTS": "SUCCESS",
+        "STG_ORDERS": "SUCCESS",
+        "STG_ORDER_ITEMS": "SUCCESS",
+        "INT_ORDER_LINES": "SUCCESS",
+        "INT_CUSTOMER_ORDERS": "SUCCESS",
+        "MART_DAILY_SALES": "SUCCESS",
+        "MART_CUSTOMER_LTV": "SUCCESS",
+        "RPT_EXEC_SUMMARY": "SUCCESS"
+      },
+      "errors": {},
+      "wave_tables_rows": {
+        "MART_DAILY_SALES": 124,
+        "MART_CUSTOMER_LTV": 294,
+        "RPT_EXEC_SUMMARY": 4
+      }
+    },
+    {
+      "run": "run2_rerun",
+      "result_state": "SUCCESS",
+      "duration_ms": 351,
+      "tasks": {
+        "STG_CUSTOMERS": "SUCCESS",
+        "STG_PRODUCTS": "SUCCESS",
+        "STG_ORDERS": "SUCCESS",
+        "STG_ORDER_ITEMS": "SUCCESS",
+        "INT_ORDER_LINES": "SUCCESS",
+        "INT_CUSTOMER_ORDERS": "SUCCESS",
+        "MART_DAILY_SALES": "SUCCESS",
+        "MART_CUSTOMER_LTV": "SUCCESS",
+        "RPT_EXEC_SUMMARY": "SUCCESS"
+      },
+      "errors": {},
+      "wave_tables_rows": {
+        "MART_DAILY_SALES": 124,
+        "MART_CUSTOMER_LTV": 294,
+        "RPT_EXEC_SUMMARY": 4
+      }
+    }
+  ],
+  "reconcile_report": "out/recon/wave3_attempt1.json",
+  "failing_set": [],
+  "failing_count": 0,
+  "progress_vs_previous": null,
+  "next_failure": null
+}

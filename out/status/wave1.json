@@ -1,0 +1,9 @@
+{
+  "wave": 1,
+  "stage": "execute",
+  "state": "done",
+  "attempt": 1,
+  "failing_checks": [],
+  "detail": "run 50001 SUCCESS 0.785s, STG_ORDERS retry 1, e2e 9/9 pass, frozen",
+  "updated_at": "2026-12-15T05:18:56Z"
+}
