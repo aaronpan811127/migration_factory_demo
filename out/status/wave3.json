@@ -1,9 +1,9 @@
 {
   "wave": 3,
-  "stage": "setup",
-  "state": "done",
-  "attempt": 0,
+  "stage": "convert",
+  "state": "running",
+  "attempt": 1,
   "failing_checks": [],
-  "detail": "push ok; rebuild prepare exit 0, RAW ok, prod reconcile ok",
-  "updated_at": "2026-12-15T05:24:46Z"
+  "detail": "converting wave 3",
+  "updated_at": "2026-12-15T05:24:54Z"
 }
