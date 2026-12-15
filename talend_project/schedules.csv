@@ -1,0 +1,2 @@
+job,cron_quartz,timezone
+MASTER_NIGHTLY,0 30 2 * * ?,Europe/Amsterdam

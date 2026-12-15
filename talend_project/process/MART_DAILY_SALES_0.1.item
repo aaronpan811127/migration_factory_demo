@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<talendfile:ProcessType xmlns:xmi="http://www.omg.org/XMI" xmlns:talendfile="platform:/resource/org.talend.model/model/TalendFile.xsd" defaultContext="Default" jobName="MART_DAILY_SALES">
+  <context confirmationNeeded="false" name="Default">
+  </context>
+  <node componentName="tSnowflakeConnection" componentVersion="0.102" posX="64" posY="96">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tSnowflakeConnection_1"/>
+    <elementParameter field="TEXT" name="ACCOUNT" value='"acme-eu1"'/>
+    <elementParameter field="TEXT" name="WAREHOUSE" value='"ETL_WH"'/>
+    <elementParameter field="TEXT" name="DATABASE" value='"ANALYTICS"'/>
+    <elementParameter field="TEXT" name="SCHEMA" value='"PUBLIC"'/>
+  </node>
+  <node componentName="tSnowflakeRow" componentVersion="0.102" posX="224" posY="96">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tSnowflakeRow_1"/>
+    <elementParameter field="TEXT" name="CONNECTION" value="tSnowflakeConnection_1"/>
+    <elementParameter field="MEMO_SQL" name="QUERY" value='"CREATE OR REPLACE TABLE MART_DAILY_SALES AS\nSELECT order_date, category, COUNT(DISTINCT order_id) AS orders,\n       SUM(quantity) AS units, ROUND(SUM(line_amount), 2) AS revenue\nFROM INT_ORDER_LINES\nGROUP BY order_date, category"'/>
+  </node>
+  <node componentName="tSnowflakeRow" componentVersion="0.102" posX="384" posY="96">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tSnowflakeRow_2"/>
+    <elementParameter field="TEXT" name="CONNECTION" value="tSnowflakeConnection_1"/>
+    <elementParameter field="MEMO_SQL" name="QUERY" value='"GRANT SELECT ON TABLE MART_DAILY_SALES TO ROLE ANALYST"'/>
+  </node>
+  <node componentName="tSnowflakeClose" componentVersion="0.102" posX="544" posY="96">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tSnowflakeClose_1"/>
+    <elementParameter field="TEXT" name="CONNECTION" value="tSnowflakeConnection_1"/>
+  </node>
+  <connection connectorName="SUBJOB_OK" label="OnSubjobOk" lineStyle="1" metaname="tSnowflakeConnection_1" source="tSnowflakeConnection_1" target="tSnowflakeRow_1"/>
+  <connection connectorName="SUBJOB_OK" label="OnSubjobOk" lineStyle="1" metaname="tSnowflakeRow_1" source="tSnowflakeRow_1" target="tSnowflakeRow_2"/>
+  <connection connectorName="SUBJOB_OK" label="OnSubjobOk" lineStyle="1" metaname="tSnowflakeRow_2" source="tSnowflakeRow_2" target="tSnowflakeClose_1"/>
+</talendfile:ProcessType>
