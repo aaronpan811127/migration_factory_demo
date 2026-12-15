@@ -1,9 +1,9 @@
 {
   "wave": 2,
   "stage": "setup",
-  "state": "running",
+  "state": "done",
   "attempt": 0,
   "failing_checks": [],
-  "detail": "cloned; proving push access",
-  "updated_at": "2026-12-15T05:20:55Z"
+  "detail": "push ok; rebuild ok (RAW ok, prod reconcile ok)",
+  "updated_at": "2026-12-15T05:21:07Z"
 }
