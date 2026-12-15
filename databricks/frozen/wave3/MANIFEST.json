@@ -1,0 +1,18 @@
+{
+  "wave": 3,
+  "frozen_at": "2026-12-15T05:30:26+00:00",
+  "jobs": [
+    "MART_DAILY_SALES",
+    "MART_CUSTOMER_LTV",
+    "RPT_EXEC_SUMMARY"
+  ],
+  "converter_sha256": "2e5c10fdbfbeb6cd50ac3a1933dd71474f84c7953d84eb3cc5203d294432a29a",
+  "run_id": 50001,
+  "files": {
+    "convert.py": "2e5c10fdbfbeb6cd50ac3a1933dd71474f84c7953d84eb3cc5203d294432a29a",
+    "sql/MART_CUSTOMER_LTV.sql": "7e5508af2798b3bf63aa07d7ee1d47eface8c15726cb571b1fa72c0134cb26a8",
+    "sql/MART_DAILY_SALES.sql": "e08c05a6a38bbf0a24243e3383048995edc36c816b09b393a09b8cfafea62c5e",
+    "sql/RPT_EXEC_SUMMARY.sql": "9bb545cc5a0dd0d06d888361289d9404d9aa5c7daa621b8a80cd20d6295c0e19",
+    "tasks.json": "2400ce0d2c33506c08a29b5e247ab9da4813a5fb75c189946f42486d71354144"
+  }
+}

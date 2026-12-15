@@ -1,0 +1,30 @@
+{
+  "master": "MASTER_NIGHTLY",
+  "wave": 3,
+  "mode": "final",
+  "trigger": {
+    "enabled": false,
+    "was": {
+      "job": "MASTER_NIGHTLY",
+      "cron_quartz": "0 30 2 * * ?",
+      "timezone": "Europe/Amsterdam"
+    },
+    "note": "Talend schedule disabled; Databricks job owns the schedule"
+  },
+  "steps": [],
+  "databricks_job": {
+    "job_id": 1002,
+    "name": "talend_migration_wave3"
+  },
+  "removed_tRunJobs": [
+    "STG_CUSTOMERS",
+    "STG_PRODUCTS",
+    "STG_ORDERS",
+    "STG_ORDER_ITEMS",
+    "INT_ORDER_LINES",
+    "INT_CUSTOMER_ORDERS",
+    "MART_DAILY_SALES",
+    "MART_CUSTOMER_LTV",
+    "RPT_EXEC_SUMMARY"
+  ]
+}
