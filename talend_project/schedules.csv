@@ -1,0 +1,2 @@
+job,cron_quartz,timezone
+master_nightly,0 0 2 * * ?,America/New_York
