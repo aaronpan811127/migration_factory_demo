@@ -1,0 +1,4 @@
+sim/*.db
+out/baseline/*.db
+__pycache__/
+*.pyc
