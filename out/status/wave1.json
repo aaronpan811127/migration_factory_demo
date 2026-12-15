@@ -1,9 +1,9 @@
 {
   "wave": 1,
   "stage": "execute",
-  "state": "running",
+  "state": "done",
   "attempt": 1,
   "failing_checks": [],
-  "detail": "running tools/execute.py 1 STG_ORDERS",
-  "updated_at": "2026-12-15T05:18:36Z"
+  "detail": "run 50001 SUCCESS 0.785s, STG_ORDERS retry 1, e2e 9/9 pass, frozen",
+  "updated_at": "2026-12-15T05:18:56Z"
 }
