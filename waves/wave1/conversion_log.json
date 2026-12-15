@@ -1,0 +1,18 @@
+{
+  "wave": 1,
+  "jobs": [
+    "STG_load_customers",
+    "STG_load_products",
+    "STG_load_orders",
+    "STG_load_order_items",
+    "INT_order_lines"
+  ],
+  "tasks": 5,
+  "frozen_tasks": 0,
+  "parameters": [
+    "load_start_date"
+  ],
+  "grants_moved_to_iac": {},
+  "status": "ok",
+  "errors": []
+}
