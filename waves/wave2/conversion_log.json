@@ -1,0 +1,107 @@
+{
+  "wave": 2,
+  "converter": "waves/wave2/convert.py",
+  "converter_sha256": "2e5c10fdbfbeb6cd50ac3a1933dd71474f84c7953d84eb3cc5203d294432a29a",
+  "jobs": [
+    {
+      "job": "INT_ORDER_LINES",
+      "components": [
+        "tSnowflakeConnection",
+        "tSnowflakeRow",
+        "tSnowflakeClose"
+      ],
+      "handled": [
+        "tSnowflakeConnection",
+        "tSnowflakeRow",
+        "tSnowflakeClose"
+      ],
+      "sql_file": "waves/wave2/sql/INT_ORDER_LINES.sql",
+      "statements": 1,
+      "params": [],
+      "audit": false,
+      "depends_on": [
+        "STG_ORDERS",
+        "STG_ORDER_ITEMS",
+        "STG_PRODUCTS"
+      ]
+    },
+    {
+      "job": "INT_CUSTOMER_ORDERS",
+      "components": [
+        "tSnowflakeConnection",
+        "tSnowflakeRow",
+        "tSnowflakeRow",
+        "tSnowflakeClose"
+      ],
+      "handled": [
+        "tSnowflakeConnection",
+        "tSnowflakeRow",
+        "tSnowflakeRow",
+        "tSnowflakeClose"
+      ],
+      "sql_file": "waves/wave2/sql/INT_CUSTOMER_ORDERS.sql",
+      "statements": 2,
+      "params": [],
+      "audit": false,
+      "depends_on": [
+        "STG_CUSTOMERS",
+        "STG_ORDERS"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "name": "sql_not_empty",
+      "ok": true,
+      "job": "INT_ORDER_LINES",
+      "detail": "empty SQL file"
+    },
+    {
+      "name": "no_talend_syntax",
+      "ok": true,
+      "job": "INT_ORDER_LINES",
+      "detail": ""
+    },
+    {
+      "name": "params_declared",
+      "ok": true,
+      "job": "INT_ORDER_LINES",
+      "detail": ""
+    },
+    {
+      "name": "depends_on_matches_lineage",
+      "ok": true,
+      "job": "INT_ORDER_LINES",
+      "detail": ""
+    },
+    {
+      "name": "sql_not_empty",
+      "ok": true,
+      "job": "INT_CUSTOMER_ORDERS",
+      "detail": "empty SQL file"
+    },
+    {
+      "name": "no_talend_syntax",
+      "ok": true,
+      "job": "INT_CUSTOMER_ORDERS",
+      "detail": ""
+    },
+    {
+      "name": "params_declared",
+      "ok": true,
+      "job": "INT_CUSTOMER_ORDERS",
+      "detail": ""
+    },
+    {
+      "name": "depends_on_matches_lineage",
+      "ok": true,
+      "job": "INT_CUSTOMER_ORDERS",
+      "detail": ""
+    }
+  ],
+  "frozen_sources": [
+    "databricks/frozen/wave1/tasks.json"
+  ],
+  "ok": true,
+  "tasks": 6
+}
