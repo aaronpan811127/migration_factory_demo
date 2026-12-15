@@ -1,9 +1,9 @@
 {
   "wave": 3,
-  "stage": "validate",
-  "state": "done",
+  "stage": "review",
+  "state": "waiting",
   "attempt": 1,
   "failing_checks": [],
-  "detail": "PASS static 48/48, 9/9 tables L0-L4 + L5, failing 0",
-  "updated_at": "2026-12-15T05:25:24Z"
+  "detail": "awaiting human review: Approve cutover / Request changes / Block wave",
+  "updated_at": "2026-12-15T05:25:30Z"
 }
