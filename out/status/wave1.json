@@ -1,8 +1,8 @@
 {
   "stage": "setup",
-  "state": "running",
+  "state": "done",
   "attempt": 0,
   "failing_checks": [],
-  "detail": "cloned; preparing sim",
-  "updated_at": "2026-12-15T22:51:29Z"
+  "detail": "prepare-only exit 0; prod stand-in reconciles",
+  "updated_at": "2026-12-15T22:51:41Z"
 }
