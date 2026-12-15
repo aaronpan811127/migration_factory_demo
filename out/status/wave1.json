@@ -1,8 +1,8 @@
 {
   "stage": "convert",
-  "state": "running",
+  "state": "done",
   "attempt": 1,
   "failing_checks": [],
-  "detail": "attempt 1",
-  "updated_at": "2026-12-15T22:51:44Z"
+  "detail": "0 self-check errors",
+  "updated_at": "2026-12-15T22:51:53Z"
 }
