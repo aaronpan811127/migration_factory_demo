@@ -1,0 +1,182 @@
+{
+  "wave": 1,
+  "converter": "waves/wave1/convert.py",
+  "converter_sha256": "2e5c10fdbfbeb6cd50ac3a1933dd71474f84c7953d84eb3cc5203d294432a29a",
+  "jobs": [
+    {
+      "job": "STG_CUSTOMERS",
+      "components": [
+        "tSnowflakeConnection",
+        "tSnowflakeRow",
+        "tSnowflakeClose"
+      ],
+      "handled": [
+        "tSnowflakeConnection",
+        "tSnowflakeRow",
+        "tSnowflakeClose"
+      ],
+      "sql_file": "waves/wave1/sql/STG_CUSTOMERS.sql",
+      "statements": 1,
+      "params": [],
+      "audit": false,
+      "depends_on": []
+    },
+    {
+      "job": "STG_PRODUCTS",
+      "components": [
+        "tSnowflakeConnection",
+        "tSnowflakeRow",
+        "tSnowflakeClose"
+      ],
+      "handled": [
+        "tSnowflakeConnection",
+        "tSnowflakeRow",
+        "tSnowflakeClose"
+      ],
+      "sql_file": "waves/wave1/sql/STG_PRODUCTS.sql",
+      "statements": 1,
+      "params": [],
+      "audit": false,
+      "depends_on": []
+    },
+    {
+      "job": "STG_ORDERS",
+      "components": [
+        "tSnowflakeConnection",
+        "tSnowflakeRow",
+        "tSnowflakeClose"
+      ],
+      "handled": [
+        "tSnowflakeConnection",
+        "tSnowflakeRow",
+        "tSnowflakeClose"
+      ],
+      "sql_file": "waves/wave1/sql/STG_ORDERS.sql",
+      "statements": 1,
+      "params": [
+        "load_date"
+      ],
+      "audit": false,
+      "depends_on": []
+    },
+    {
+      "job": "STG_ORDER_ITEMS",
+      "components": [
+        "tSnowflakeConnection",
+        "tSnowflakeRow",
+        "tSnowflakeClose"
+      ],
+      "handled": [
+        "tSnowflakeConnection",
+        "tSnowflakeRow",
+        "tSnowflakeClose"
+      ],
+      "sql_file": "waves/wave1/sql/STG_ORDER_ITEMS.sql",
+      "statements": 1,
+      "params": [],
+      "audit": false,
+      "depends_on": []
+    }
+  ],
+  "checks": [
+    {
+      "name": "sql_not_empty",
+      "ok": true,
+      "job": "STG_CUSTOMERS",
+      "detail": "empty SQL file"
+    },
+    {
+      "name": "no_talend_syntax",
+      "ok": true,
+      "job": "STG_CUSTOMERS",
+      "detail": ""
+    },
+    {
+      "name": "params_declared",
+      "ok": true,
+      "job": "STG_CUSTOMERS",
+      "detail": ""
+    },
+    {
+      "name": "depends_on_matches_lineage",
+      "ok": true,
+      "job": "STG_CUSTOMERS",
+      "detail": ""
+    },
+    {
+      "name": "sql_not_empty",
+      "ok": true,
+      "job": "STG_PRODUCTS",
+      "detail": "empty SQL file"
+    },
+    {
+      "name": "no_talend_syntax",
+      "ok": true,
+      "job": "STG_PRODUCTS",
+      "detail": ""
+    },
+    {
+      "name": "params_declared",
+      "ok": true,
+      "job": "STG_PRODUCTS",
+      "detail": ""
+    },
+    {
+      "name": "depends_on_matches_lineage",
+      "ok": true,
+      "job": "STG_PRODUCTS",
+      "detail": ""
+    },
+    {
+      "name": "sql_not_empty",
+      "ok": true,
+      "job": "STG_ORDERS",
+      "detail": "empty SQL file"
+    },
+    {
+      "name": "no_talend_syntax",
+      "ok": true,
+      "job": "STG_ORDERS",
+      "detail": ""
+    },
+    {
+      "name": "params_declared",
+      "ok": true,
+      "job": "STG_ORDERS",
+      "detail": ""
+    },
+    {
+      "name": "depends_on_matches_lineage",
+      "ok": true,
+      "job": "STG_ORDERS",
+      "detail": ""
+    },
+    {
+      "name": "sql_not_empty",
+      "ok": true,
+      "job": "STG_ORDER_ITEMS",
+      "detail": "empty SQL file"
+    },
+    {
+      "name": "no_talend_syntax",
+      "ok": true,
+      "job": "STG_ORDER_ITEMS",
+      "detail": ""
+    },
+    {
+      "name": "params_declared",
+      "ok": true,
+      "job": "STG_ORDER_ITEMS",
+      "detail": ""
+    },
+    {
+      "name": "depends_on_matches_lineage",
+      "ok": true,
+      "job": "STG_ORDER_ITEMS",
+      "detail": ""
+    }
+  ],
+  "frozen_sources": [],
+  "ok": true,
+  "tasks": 4
+}
