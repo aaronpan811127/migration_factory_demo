@@ -1,0 +1,133 @@
+{
+  "entry_job": "master_nightly",
+  "min_wave": 2,
+  "depth": {
+    "STG_load_customers": 0,
+    "STG_load_products": 0,
+    "STG_load_orders": 0,
+    "STG_load_order_items": 0,
+    "INT_order_lines": 1,
+    "INT_customer_orders": 2,
+    "MART_daily_sales": 2,
+    "MART_customer_ltv": 3,
+    "RPT_exec_summary": 4
+  },
+  "waves": [
+    {
+      "wave": 1,
+      "jobs": [
+        "STG_load_customers",
+        "STG_load_products",
+        "STG_load_orders",
+        "STG_load_order_items",
+        "INT_order_lines"
+      ],
+      "depth_levels": [
+        0,
+        1
+      ],
+      "target_tables": [
+        "STG_CUSTOMERS",
+        "STG_PRODUCTS",
+        "STG_ORDERS",
+        "STG_ORDER_ITEMS",
+        "INT_ORDER_LINES"
+      ],
+      "upstream_tables": [
+        "RAW_CUSTOMERS",
+        "RAW_ORDERS",
+        "RAW_ORDER_ITEMS",
+        "RAW_PRODUCTS"
+      ],
+      "upstream_jobs": [],
+      "risks": [
+        {
+          "type": "context_in_sql",
+          "variable": "load_start_date",
+          "default": "2024-01-01",
+          "job": "STG_load_orders"
+        },
+        {
+          "type": "comment_contains_semicolon",
+          "component": "tSnowflakeRow_1",
+          "job": "STG_load_orders"
+        }
+      ],
+      "entry_criteria": [
+        "Source tables present and matching the baseline",
+        "Converter self-checks pass",
+        "Validation reconciles all wave tables against the Talend baseline"
+      ],
+      "cutover": {
+        "type": "hybrid",
+        "detail": "tRunJobs for this wave's jobs in `master_nightly` replaced by one Databricks run-now call; Talend keeps the schedule"
+      }
+    },
+    {
+      "wave": 2,
+      "jobs": [
+        "INT_customer_orders",
+        "MART_daily_sales",
+        "MART_customer_ltv",
+        "RPT_exec_summary"
+      ],
+      "depth_levels": [
+        2,
+        3,
+        4
+      ],
+      "target_tables": [
+        "INT_CUSTOMER_ORDERS",
+        "MART_DAILY_SALES",
+        "MART_CUSTOMER_LTV",
+        "RPT_EXEC_SUMMARY"
+      ],
+      "upstream_tables": [
+        "INT_ORDER_LINES",
+        "STG_CUSTOMERS"
+      ],
+      "upstream_jobs": [
+        "INT_order_lines",
+        "STG_load_customers"
+      ],
+      "risks": [
+        {
+          "type": "context_in_sql",
+          "variable": "vip_threshold",
+          "default": "2000",
+          "job": "MART_customer_ltv"
+        },
+        {
+          "type": "unsupported_component",
+          "component": "tJava",
+          "unique_name": "tJava_1",
+          "detail": "System.out.println(\"[AUDIT] MART_daily_sales loaded at \" + TalendDate.getDate(\"yyyy-MM-dd HH:mm:ss\"));",
+          "job": "MART_daily_sales"
+        },
+        {
+          "type": "grant_statement",
+          "statement": "GRANT SELECT ON TABLE RPT_EXEC_SUMMARY TO ROLE ANALYST",
+          "job": "RPT_exec_summary"
+        },
+        {
+          "type": "comment_contains_semicolon",
+          "component": "tSnowflakeRow_1",
+          "job": "RPT_exec_summary"
+        }
+      ],
+      "entry_criteria": [
+        "Wave 1 merged and tagged frozen",
+        "Upstream tables produced by frozen waves reconcile",
+        "Converter self-checks pass",
+        "Validation reconciles all wave tables against the Talend baseline"
+      ],
+      "cutover": {
+        "type": "final",
+        "detail": "Databricks job owns the schedule; Talend trigger on `master_nightly` disabled"
+      }
+    }
+  ],
+  "excluded_jobs": [
+    "LEGACY_cleanup_tmp"
+  ]
+}
