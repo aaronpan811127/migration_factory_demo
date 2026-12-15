@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate a synthetic Talend project (Snowflake SQL jobs) and a SQLite Snowflake stand-in.
 
-Usage: python3 tools/gen_estate.py <talend_project_dir> <sqlite_db>
+Usage: python3 tools/gen_estate.py [--db-only] <talend_project_dir> <sqlite_db>
 
 Deterministic (fixed seed). Writes:
   <talend_project_dir>/process/<job>_0.1.item   Talend job XML
@@ -243,11 +243,13 @@ def seed_db(path):
 
 
 def main():
-    if len(sys.argv) != 3:
+    args = [x for x in sys.argv[1:] if x != "--db-only"]
+    if len(args) != 2:
         sys.exit(__doc__)
-    write_project(sys.argv[1])
-    seed_db(sys.argv[2])
-    print(f"wrote {len(SQL_JOBS) + len(ORCHESTRATORS)} jobs to {sys.argv[1]}, seeded {sys.argv[2]}")
+    if "--db-only" not in sys.argv:
+        write_project(args[0])
+    seed_db(args[1])
+    print(f"seeded {args[1]}" + ("" if "--db-only" in sys.argv else f"; wrote {len(SQL_JOBS) + len(ORCHESTRATORS)} jobs to {args[0]}"))
 
 
 if __name__ == "__main__":
