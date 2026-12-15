@@ -1,9 +1,9 @@
 {
   "wave": 1,
-  "stage": "validate",
-  "state": "done",
+  "stage": "review",
+  "state": "waiting",
   "attempt": 1,
   "failing_checks": [],
-  "detail": "attempt 1 PASS: static 22/22, 0 failing",
-  "updated_at": "2026-12-15T05:17:04Z"
+  "detail": "awaiting reviewer decision in Inbox",
+  "updated_at": "2026-12-15T05:17:06Z"
 }
