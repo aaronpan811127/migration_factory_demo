@@ -1,0 +1,370 @@
+{
+  "entry_job": "master_nightly",
+  "sequence": [
+    "STG_load_customers",
+    "STG_load_products",
+    "STG_load_orders",
+    "STG_load_order_items",
+    "INT_order_lines",
+    "INT_customer_orders",
+    "MART_daily_sales",
+    "MART_customer_ltv",
+    "RPT_exec_summary"
+  ],
+  "tables": {
+    "STG_CUSTOMERS": {
+      "exists": true,
+      "row_count": 200,
+      "columns": [
+        [
+          "customer_id",
+          "NUM"
+        ],
+        [
+          "first_name",
+          "ANY"
+        ],
+        [
+          "last_name",
+          "ANY"
+        ],
+        [
+          "email",
+          "ANY"
+        ],
+        [
+          "country",
+          "VARCHAR"
+        ],
+        [
+          "signup_date",
+          "ANY"
+        ]
+      ],
+      "sha256": "ee345a31ed7cb1d9c5ba7fd166ded5912ad92d4f3b4945d4aeab60e5a27ec41d"
+    },
+    "STG_PRODUCTS": {
+      "exists": true,
+      "row_count": 30,
+      "columns": [
+        [
+          "product_id",
+          "NUM"
+        ],
+        [
+          "product_name",
+          "VARCHAR"
+        ],
+        [
+          "category",
+          "VARCHAR"
+        ],
+        [
+          "unit_price",
+          "NUM"
+        ]
+      ],
+      "sha256": "45df993883db239a1d40bd91417d67a766ffee0c04e88104463bb2ce1b77b229"
+    },
+    "STG_ORDERS": {
+      "exists": true,
+      "row_count": 704,
+      "columns": [
+        [
+          "order_id",
+          "NUM"
+        ],
+        [
+          "customer_id",
+          "NUM"
+        ],
+        [
+          "order_date",
+          "ANY"
+        ],
+        [
+          "status",
+          "ANY"
+        ]
+      ],
+      "sha256": "d50e2f52b90fff57c6493286ad9a4ed3f667de4eaa3339c2635a1d1f83c880bc"
+    },
+    "STG_ORDER_ITEMS": {
+      "exists": true,
+      "row_count": 2639,
+      "columns": [
+        [
+          "order_item_id",
+          "NUM"
+        ],
+        [
+          "order_id",
+          "NUM"
+        ],
+        [
+          "product_id",
+          "NUM"
+        ],
+        [
+          "quantity",
+          "NUM"
+        ],
+        [
+          "discount",
+          "NUM"
+        ]
+      ],
+      "sha256": "5527e7061d2b5110853ba724c9d09181f504539c1ea9b07a89c1a51e1925e7d4"
+    },
+    "INT_ORDER_LINES": {
+      "exists": true,
+      "row_count": 1230,
+      "columns": [
+        [
+          "order_id",
+          "NUM"
+        ],
+        [
+          "customer_id",
+          "NUM"
+        ],
+        [
+          "order_date",
+          "ANY"
+        ],
+        [
+          "product_id",
+          "NUM"
+        ],
+        [
+          "category",
+          "VARCHAR"
+        ],
+        [
+          "quantity",
+          "NUM"
+        ],
+        [
+          "line_amount",
+          "ANY"
+        ]
+      ],
+      "sha256": "7ceb797462364851af49eaefdfefce09f32afa137db0b285be9b2434a727d8bd"
+    },
+    "INT_CUSTOMER_ORDERS": {
+      "exists": true,
+      "row_count": 194,
+      "columns": [
+        [
+          "customer_id",
+          "NUM"
+        ],
+        [
+          "country",
+          "VARCHAR"
+        ],
+        [
+          "order_count",
+          "ANY"
+        ],
+        [
+          "total_amount",
+          "ANY"
+        ],
+        [
+          "first_order_date",
+          "ANY"
+        ],
+        [
+          "last_order_date",
+          "ANY"
+        ]
+      ],
+      "sha256": "24696d417921cfd0a554ebc458e7a26d58182cb5737bb7e26077f6cda322964e"
+    },
+    "MART_DAILY_SALES": {
+      "exists": true,
+      "row_count": 719,
+      "columns": [
+        [
+          "order_date",
+          "ANY"
+        ],
+        [
+          "category",
+          "VARCHAR"
+        ],
+        [
+          "orders",
+          "ANY"
+        ],
+        [
+          "units",
+          "ANY"
+        ],
+        [
+          "revenue",
+          "ANY"
+        ]
+      ],
+      "sha256": "8ffff4fd67ab9f243e932a13934079f920ef2bdb010d4358b8da8aa668df2e55"
+    },
+    "MART_CUSTOMER_LTV": {
+      "exists": true,
+      "row_count": 194,
+      "columns": [
+        [
+          "customer_id",
+          "NUMBER"
+        ],
+        [
+          "country",
+          "VARCHAR"
+        ],
+        [
+          "ltv",
+          "NUMBER"
+        ],
+        [
+          "segment",
+          "VARCHAR"
+        ]
+      ],
+      "sha256": "06cd8506a6e1c979a841f519341b5f9ac53c5dec6f0dd6922b55215b47f90b6c"
+    },
+    "RPT_EXEC_SUMMARY": {
+      "exists": true,
+      "row_count": 7,
+      "columns": [
+        [
+          "country",
+          "VARCHAR"
+        ],
+        [
+          "customers",
+          "ANY"
+        ],
+        [
+          "total_ltv",
+          "ANY"
+        ],
+        [
+          "vip_customers",
+          "ANY"
+        ],
+        [
+          "company_revenue",
+          "ANY"
+        ]
+      ],
+      "sha256": "e1d614f8f48e4f15850a754ac69646bb20622c42a19c7ca51f3ee3b00d8851bf"
+    }
+  },
+  "sources": {
+    "RAW_CUSTOMERS": {
+      "exists": true,
+      "row_count": 201,
+      "columns": [
+        [
+          "customer_id",
+          "NUMBER"
+        ],
+        [
+          "first_name",
+          "VARCHAR"
+        ],
+        [
+          "last_name",
+          "VARCHAR"
+        ],
+        [
+          "email",
+          "VARCHAR"
+        ],
+        [
+          "country",
+          "VARCHAR"
+        ],
+        [
+          "signup_date",
+          "VARCHAR"
+        ]
+      ],
+      "sha256": "152ae2f7e88db3b10b92ebf8a7381fde7c4bcd7c5c9dd2e261114f204e1b68c9"
+    },
+    "RAW_ORDERS": {
+      "exists": true,
+      "row_count": 1200,
+      "columns": [
+        [
+          "order_id",
+          "NUMBER"
+        ],
+        [
+          "customer_id",
+          "NUMBER"
+        ],
+        [
+          "order_date",
+          "VARCHAR"
+        ],
+        [
+          "status",
+          "VARCHAR"
+        ]
+      ],
+      "sha256": "317fc36be988799196abcf29d5a384fe3576eed8dc4bf8272564a7628731032d"
+    },
+    "RAW_ORDER_ITEMS": {
+      "exists": true,
+      "row_count": 2969,
+      "columns": [
+        [
+          "order_item_id",
+          "NUMBER"
+        ],
+        [
+          "order_id",
+          "NUMBER"
+        ],
+        [
+          "product_id",
+          "NUMBER"
+        ],
+        [
+          "quantity",
+          "NUMBER"
+        ],
+        [
+          "discount",
+          "NUMBER"
+        ]
+      ],
+      "sha256": "c5e4070d258a8dc75e71be305401233c388ecb3edef98fb000f81d014c5223b6"
+    },
+    "RAW_PRODUCTS": {
+      "exists": true,
+      "row_count": 30,
+      "columns": [
+        [
+          "product_id",
+          "NUMBER"
+        ],
+        [
+          "product_name",
+          "VARCHAR"
+        ],
+        [
+          "category",
+          "VARCHAR"
+        ],
+        [
+          "unit_price",
+          "NUMBER"
+        ]
+      ],
+      "sha256": "45df993883db239a1d40bd91417d67a766ffee0c04e88104463bb2ce1b77b229"
+    }
+  },
+  "l2_only": []
+}
