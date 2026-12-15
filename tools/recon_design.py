@@ -42,6 +42,19 @@ GROUP_BY_RE = re.compile(r"\bGROUP\s+BY\s+(.+?)(?:\bHAVING\b|\bORDER\s+BY\b|\bQU
 MERGE_ON_RE = re.compile(r"\bMERGE\s+INTO\s+\S+.*?\bON\s+(.+?)\bWHEN\b", re.I | re.S)
 
 
+CTX_FILTER_RE = re.compile(r"(\w+)\s*(?:<=|>=|<>|!=|=|<|>)\s*'?\$\{context\.\w+\}", re.I)
+CTX_SELECT_RE = re.compile(r"'?\$\{context\.\w+\}'?\s+AS\s+(\w+)", re.I)
+
+
+def context_columns(sql_list):
+    cols = set()
+    for q in sql_list:
+        q = sqlutil.strip_comments(q)
+        cols |= {c.lower() for c in CTX_FILTER_RE.findall(q)}
+        cols |= {c.lower() for c in CTX_SELECT_RE.findall(q)}
+    return sorted(cols)
+
+
 def derive_keys(table, sql_list):
     stmts = [s for q in sql_list for s in sqlutil.split_statements(q)]
     for s in reversed(stmts):
@@ -82,6 +95,7 @@ def build(inv, plan):
             "tolerances": {"numeric": "exact", "float_rel": 1e-9, "row_order": "ignored"},
             "conservation": [c for c in CONSERVATION if c["table"] == t],
             "context_params": {p: j["context"].get(p) for p in j["context_used"]},
+            "context_columns": context_columns(j["sql"]),
         })
     return {"version": 1, "levels": {
         "L0": "structure: table exists; column names and normalized types match",

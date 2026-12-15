@@ -36,7 +36,8 @@
         "row_order": "ignored"
       },
       "conservation": [],
-      "context_params": {}
+      "context_params": {},
+      "context_columns": []
     },
     {
       "table": "STG_PRODUCTS",
@@ -63,7 +64,8 @@
         "row_order": "ignored"
       },
       "conservation": [],
-      "context_params": {}
+      "context_params": {},
+      "context_columns": []
     },
     {
       "table": "STG_ORDERS",
@@ -92,7 +94,10 @@
       "conservation": [],
       "context_params": {
         "load_date": "2026-12-01"
-      }
+      },
+      "context_columns": [
+        "order_date"
+      ]
     },
     {
       "table": "STG_ORDER_ITEMS",
@@ -120,7 +125,8 @@
         "row_order": "ignored"
       },
       "conservation": [],
-      "context_params": {}
+      "context_params": {},
+      "context_columns": []
     },
     {
       "table": "INT_ORDER_LINES",
@@ -168,7 +174,8 @@
           }
         }
       ],
-      "context_params": {}
+      "context_params": {},
+      "context_columns": []
     },
     {
       "table": "INT_CUSTOMER_ORDERS",
@@ -196,7 +203,8 @@
         "row_order": "ignored"
       },
       "conservation": [],
-      "context_params": {}
+      "context_params": {},
+      "context_columns": []
     },
     {
       "table": "MART_DAILY_SALES",
@@ -260,7 +268,8 @@
           }
         }
       ],
-      "context_params": {}
+      "context_params": {},
+      "context_columns": []
     },
     {
       "table": "MART_CUSTOMER_LTV",
@@ -292,7 +301,8 @@
         "row_order": "ignored"
       },
       "conservation": [],
-      "context_params": {}
+      "context_params": {},
+      "context_columns": []
     },
     {
       "table": "RPT_EXEC_SUMMARY",
@@ -340,7 +350,10 @@
       ],
       "context_params": {
         "load_date": "2026-12-01"
-      }
+      },
+      "context_columns": [
+        "report_date"
+      ]
     }
   ]
 }
