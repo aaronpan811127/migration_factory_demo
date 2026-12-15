@@ -55,3 +55,6 @@ None (no converter changes; no frozen waves yet).
 
 ## Recommendation
 Approve cutover — every check passed.
+
+## Decision
+Approve cutover — approved by the user via the review step on 2026-12-15T23:54:37Z.
