@@ -1,9 +1,9 @@
 {
   "wave": 2,
   "stage": "execute",
-  "state": "running",
+  "state": "done",
   "attempt": 1,
   "failing_checks": [],
-  "detail": "deploying wave 2 with transient fault on INT_ORDER_LINES",
-  "updated_at": "2026-12-15T05:22:31Z"
+  "detail": "run 50001 SUCCESS 0.962s, INT_ORDER_LINES retry 1, e2e 9/9 pass, frozen",
+  "updated_at": "2026-12-15T05:22:54Z"
 }
