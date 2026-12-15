@@ -1,0 +1,394 @@
+{
+  "version": 1,
+  "levels": {
+    "L0": "table exists; column names and normalized types match",
+    "L1": "row count",
+    "L2": "per-column nulls, distincts, numeric sum/min/max, date min/max",
+    "L3": "sorted-row sha256; on mismatch key diff (missing/extra/changed, <=20 samples each)",
+    "L4": "second isolated run gives identical L3",
+    "L5": "conservation rules"
+  },
+  "stop_at_first_failure_per_table": true,
+  "self_correction": {
+    "max_attempts": 3,
+    "shared_with_conversion": true,
+    "must_shrink_failing_set": true
+  },
+  "tables": {
+    "STG_CUSTOMERS": {
+      "order": 0,
+      "job": "STG_load_customers",
+      "wave": 1,
+      "upstream_tables": [
+        "RAW_CUSTOMERS"
+      ],
+      "keys": [
+        "customer_id"
+      ],
+      "key_source": "declared_unique",
+      "levels": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "tolerances": {
+        "default": "exact",
+        "float_rel": 1e-09,
+        "row_order": "ignored"
+      },
+      "conservation": [],
+      "context_params": {}
+    },
+    "STG_PRODUCTS": {
+      "order": 1,
+      "job": "STG_load_products",
+      "wave": 1,
+      "upstream_tables": [
+        "RAW_PRODUCTS"
+      ],
+      "keys": [
+        "product_id"
+      ],
+      "key_source": "declared_unique",
+      "levels": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "tolerances": {
+        "default": "exact",
+        "float_rel": 1e-09,
+        "row_order": "ignored"
+      },
+      "conservation": [],
+      "context_params": {}
+    },
+    "STG_ORDERS": {
+      "order": 2,
+      "job": "STG_load_orders",
+      "wave": 1,
+      "upstream_tables": [
+        "RAW_ORDERS"
+      ],
+      "keys": [
+        "order_id"
+      ],
+      "key_source": "declared_unique",
+      "levels": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "tolerances": {
+        "default": "exact",
+        "float_rel": 1e-09,
+        "row_order": "ignored"
+      },
+      "conservation": [],
+      "context_params": {
+        "load_start_date": {
+          "column": "order_date",
+          "default": "2024-01-01"
+        }
+      }
+    },
+    "STG_ORDER_ITEMS": {
+      "order": 3,
+      "job": "STG_load_order_items",
+      "wave": 1,
+      "upstream_tables": [
+        "RAW_ORDER_ITEMS"
+      ],
+      "keys": [
+        "order_item_id"
+      ],
+      "key_source": "declared_unique",
+      "levels": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "tolerances": {
+        "default": "exact",
+        "float_rel": 1e-09,
+        "row_order": "ignored"
+      },
+      "conservation": [],
+      "context_params": {}
+    },
+    "INT_ORDER_LINES": {
+      "order": 4,
+      "job": "INT_order_lines",
+      "wave": 1,
+      "upstream_tables": [
+        "STG_ORDERS",
+        "STG_ORDER_ITEMS",
+        "STG_PRODUCTS"
+      ],
+      "keys": null,
+      "key_source": "full_row",
+      "levels": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "tolerances": {
+        "default": "exact",
+        "float_rel": 1e-09,
+        "row_order": "ignored"
+      },
+      "conservation": [],
+      "context_params": {}
+    },
+    "INT_CUSTOMER_ORDERS": {
+      "order": 5,
+      "job": "INT_customer_orders",
+      "wave": 2,
+      "upstream_tables": [
+        "STG_CUSTOMERS",
+        "INT_ORDER_LINES"
+      ],
+      "keys": [
+        "customer_id",
+        "country"
+      ],
+      "key_source": "group_by",
+      "levels": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "tolerances": {
+        "default": "exact",
+        "float_rel": 1e-09,
+        "row_order": "ignored"
+      },
+      "conservation": [],
+      "context_params": {}
+    },
+    "MART_DAILY_SALES": {
+      "order": 6,
+      "job": "MART_daily_sales",
+      "wave": 2,
+      "upstream_tables": [
+        "INT_ORDER_LINES"
+      ],
+      "keys": [
+        "order_date",
+        "category"
+      ],
+      "key_source": "group_by",
+      "levels": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "tolerances": {
+        "default": "exact",
+        "float_rel": 1e-09,
+        "row_order": "ignored"
+      },
+      "conservation": [
+        {
+          "name": "units_conserved",
+          "expr": "SUM(units)",
+          "source_table": "INT_ORDER_LINES",
+          "source_expr": "SUM(quantity)",
+          "tolerance_abs": 0
+        }
+      ],
+      "context_params": {}
+    },
+    "MART_CUSTOMER_LTV": {
+      "order": 7,
+      "job": "MART_customer_ltv",
+      "wave": 2,
+      "upstream_tables": [
+        "INT_CUSTOMER_ORDERS"
+      ],
+      "keys": [
+        "customer_id"
+      ],
+      "key_source": "declared_unique",
+      "levels": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "tolerances": {
+        "default": "exact",
+        "float_rel": 1e-09,
+        "row_order": "ignored"
+      },
+      "conservation": [
+        {
+          "name": "customers_conserved",
+          "expr": "COUNT(*)",
+          "source_table": "INT_CUSTOMER_ORDERS",
+          "source_expr": "COUNT(*)",
+          "tolerance_abs": 0
+        },
+        {
+          "name": "ltv_conserved",
+          "expr": "SUM(ltv)",
+          "source_table": "INT_CUSTOMER_ORDERS",
+          "source_expr": "SUM(total_amount)",
+          "tolerance_abs": 0.01
+        }
+      ],
+      "context_params": {
+        "vip_threshold": {
+          "column": "segment",
+          "default": "2000"
+        }
+      }
+    },
+    "RPT_EXEC_SUMMARY": {
+      "order": 8,
+      "job": "RPT_exec_summary",
+      "wave": 2,
+      "upstream_tables": [
+        "MART_DAILY_SALES",
+        "MART_CUSTOMER_LTV"
+      ],
+      "keys": [
+        "country"
+      ],
+      "key_source": "group_by",
+      "levels": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "tolerances": {
+        "default": "exact",
+        "float_rel": 1e-09,
+        "row_order": "ignored"
+      },
+      "conservation": [
+        {
+          "name": "customers_conserved",
+          "expr": "SUM(customers)",
+          "source_table": "MART_CUSTOMER_LTV",
+          "source_expr": "COUNT(*)",
+          "tolerance_abs": 0
+        }
+      ],
+      "context_params": {}
+    }
+  },
+  "playbook": [
+    {
+      "signature": "missing_table",
+      "match": "L0 table absent after a SUCCESS run",
+      "likely_cause": "empty SQL or bad statement split",
+      "fix_target": "sql_emission",
+      "self_correctable": true
+    },
+    {
+      "signature": "zero_rows",
+      "match": "table exists with 0 rows, baseline > 0",
+      "likely_cause": "empty SQL or bad statement split",
+      "fix_target": "sql_emission",
+      "self_correctable": true
+    },
+    {
+      "signature": "L0_schema",
+      "match": "column names or normalized types differ",
+      "likely_cause": "CREATE OR REPLACE rewrite or type mapping",
+      "fix_target": "ddl_or_sfsim",
+      "self_correctable": true
+    },
+    {
+      "signature": "L1_count_multiple",
+      "match": "row count is an exact multiple of the baseline",
+      "likely_cause": "double INSERT or wrong depends_on",
+      "fix_target": "dependency_mapping",
+      "self_correctable": true
+    },
+    {
+      "signature": "L1_count",
+      "match": "row count differs",
+      "likely_cause": "filter or join rewrite",
+      "fix_target": "job_sql_rewrite",
+      "self_correctable": true
+    },
+    {
+      "signature": "L2_context_param",
+      "match": "L2 differs only on ${context.x}-filtered columns",
+      "likely_cause": "context parameter mapping",
+      "fix_target": "parameter_mapping",
+      "self_correctable": true
+    },
+    {
+      "signature": "L2_stats",
+      "match": "column stats differ",
+      "likely_cause": "expression rewrite",
+      "fix_target": "job_sql_rewrite",
+      "self_correctable": true
+    },
+    {
+      "signature": "L3_keys",
+      "match": "keys missing or extra",
+      "likely_cause": "that job's SQL rewrite",
+      "fix_target": "job_sql_rewrite",
+      "self_correctable": true
+    },
+    {
+      "signature": "L3_changed",
+      "match": "same keys, changed rows",
+      "likely_cause": "that job's SQL rewrite",
+      "fix_target": "job_sql_rewrite",
+      "self_correctable": true
+    },
+    {
+      "signature": "L4_nondeterministic",
+      "match": "second run differs",
+      "likely_cause": "write mode (append instead of replace)",
+      "fix_target": "write_mode",
+      "self_correctable": true
+    },
+    {
+      "signature": "L5_conservation",
+      "match": "conservation rule broken",
+      "likely_cause": "aggregation rewrite",
+      "fix_target": "job_sql_rewrite",
+      "self_correctable": true
+    },
+    {
+      "signature": "frozen_table_changed",
+      "match": "a frozen earlier wave's table differs",
+      "likely_cause": "frozen tasks or upstream data changed",
+      "fix_target": "escalate",
+      "self_correctable": false
+    },
+    {
+      "signature": "source_mismatch",
+      "match": "rebuilt RAW data differs from the baseline",
+      "likely_cause": "environment drift",
+      "fix_target": "escalate",
+      "self_correctable": false
+    }
+  ]
+}
