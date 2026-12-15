@@ -1,0 +1,13 @@
+{
+  "wave": 1,
+  "frozen_at": "2026-12-15T23:54:50Z",
+  "files": {
+    "convert.py": "0bbbd697c5eb77ce7f79d251b3172d2b1d65b212deffefbafc20d67cb4482b5d",
+    "tasks.json": "30675f6154df76b5db7bf0fbe77f4abb193eec879611a57474a10631dd9302d7",
+    "sql/INT_order_lines.sql": "47e263b1a0d3b08a50ba19d7a6bba30018226351f41b175c08132d67ef5ae08d",
+    "sql/STG_load_customers.sql": "33db682d32f897b75d18c48d855008cabc308cab6a2524ca2f9f6ea8bd261c58",
+    "sql/STG_load_order_items.sql": "bbafd9c1e2f10933b815278bec760ed053b448afe72729f422df29d7d401f53d",
+    "sql/STG_load_orders.sql": "77e97f2db2b7b4287b9f8f4800f59760b0a11293f66ef97508f3a107141f9e5a",
+    "sql/STG_load_products.sql": "2183946689b9105eaae77ef3a4ba38d57f63ce8a1b69e4c15065cd6275cfcb4d"
+  }
+}

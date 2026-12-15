@@ -1,0 +1,36 @@
+{
+  "master": "master_nightly",
+  "wave": 1,
+  "talend_trigger": "enabled",
+  "sequence": [
+    {
+      "type": "databricks_run_now",
+      "job_name": "factory-20261215-2148-wave1",
+      "job_id": 1001,
+      "replaces_tRunJobs": [
+        "STG_load_customers",
+        "STG_load_products",
+        "STG_load_orders",
+        "STG_load_order_items",
+        "INT_order_lines"
+      ]
+    },
+    {
+      "type": "tRunJob",
+      "job": "INT_customer_orders"
+    },
+    {
+      "type": "tRunJob",
+      "job": "MART_daily_sales"
+    },
+    {
+      "type": "tRunJob",
+      "job": "MART_customer_ltv"
+    },
+    {
+      "type": "tRunJob",
+      "job": "RPT_exec_summary"
+    }
+  ],
+  "schedule_owner": "talend"
+}

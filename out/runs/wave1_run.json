@@ -1,0 +1,108 @@
+{
+  "wave": 1,
+  "deploy": {
+    "action": "create",
+    "job_id": 1001,
+    "job_name": "factory-20261215-2148-wave1",
+    "retired_job_id": null
+  },
+  "injected_faults": [
+    "STG_load_orders"
+  ],
+  "state": "SUCCESS",
+  "duration_seconds": 0.282,
+  "steps": [
+    {
+      "type": "databricks_run_now",
+      "job": "factory-20261215-2148-wave1",
+      "result": {
+        "run_id": 5003,
+        "job_id": 1001,
+        "job_name": "factory-20261215-2148-wave1",
+        "state": "SUCCESS",
+        "duration_seconds": 0.158,
+        "parameters": {
+          "load_start_date": "2024-01-01"
+        },
+        "tasks": [
+          {
+            "task_key": "STG_load_customers",
+            "state": "SUCCESS",
+            "attempts": 1,
+            "statements": 1,
+            "seconds": 0.032,
+            "error": null,
+            "retried_after": null
+          },
+          {
+            "task_key": "STG_load_products",
+            "state": "SUCCESS",
+            "attempts": 1,
+            "statements": 1,
+            "seconds": 0.03,
+            "error": null,
+            "retried_after": null
+          },
+          {
+            "task_key": "STG_load_orders",
+            "state": "SUCCESS",
+            "attempts": 2,
+            "statements": 1,
+            "seconds": 0.03,
+            "error": null,
+            "retried_after": "TransientError: injected transient fault (simulated warehouse timeout)"
+          },
+          {
+            "task_key": "STG_load_order_items",
+            "state": "SUCCESS",
+            "attempts": 1,
+            "statements": 1,
+            "seconds": 0.033,
+            "error": null,
+            "retried_after": null
+          },
+          {
+            "task_key": "INT_order_lines",
+            "state": "SUCCESS",
+            "attempts": 1,
+            "statements": 1,
+            "seconds": 0.033,
+            "error": null,
+            "retried_after": null
+          }
+        ]
+      }
+    },
+    {
+      "type": "talend",
+      "jobs": [
+        "INT_customer_orders",
+        "MART_daily_sales",
+        "MART_customer_ltv",
+        "RPT_exec_summary"
+      ],
+      "result": [
+        {
+          "job": "INT_customer_orders",
+          "status": "SUCCESS",
+          "seconds": 0.029
+        },
+        {
+          "job": "MART_daily_sales",
+          "status": "SUCCESS",
+          "seconds": 0.03
+        },
+        {
+          "job": "MART_customer_ltv",
+          "status": "SUCCESS",
+          "seconds": 0.038
+        },
+        {
+          "job": "RPT_exec_summary",
+          "status": "SUCCESS",
+          "seconds": 0.026
+        }
+      ]
+    }
+  ]
+}
