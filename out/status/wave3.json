@@ -1,9 +1,9 @@
 {
   "wave": 3,
-  "stage": "review",
-  "state": "done",
+  "stage": "execute",
+  "state": "running",
   "attempt": 1,
   "failing_checks": [],
-  "detail": "Decision: approved",
-  "updated_at": "2026-12-15T05:30:10Z"
+  "detail": "cutover: execute.py 3 MART_DAILY_SALES",
+  "updated_at": "2026-12-15T05:30:18Z"
 }
