@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<talendfile:ProcessType xmlns:xmi="http://www.omg.org/XMI" xmlns:talendfile="platform:/resource/org.talend.model/model/TalendFile.xsd" xmi:version="2.0" defaultContext="Default" jobType="Standard">
+  <context confirmationNeeded="false" name="Default">
+    <contextParameter comment="" name="load_start_date" prompt="load_start_date?" promptNeeded="false" type="id_String" value="2024-01-01"/>
+    <contextParameter comment="" name="vip_threshold" prompt="vip_threshold?" promptNeeded="false" type="id_Integer" value="2000"/>
+    <contextParameter comment="" name="sf_warehouse" prompt="sf_warehouse?" promptNeeded="false" type="id_String" value="ETL_WH"/>
+  </context>
+  <node componentName="tSnowflakeConnection" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="64" posY="96">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tSnowflakeConnection_1"/>
+    <elementParameter field="TEXT" name="ACCOUNT" value="context.sf_account"/>
+    <elementParameter field="TEXT" name="USER" value="context.sf_user"/>
+    <elementParameter field="TEXT" name="WAREHOUSE" value="context.sf_warehouse"/>
+    <elementParameter field="TEXT" name="DB" value="ANALYTICS"/>
+    <elementParameter field="TEXT" name="SCHEMA_DB" value="PUBLIC"/>
+  </node>
+  <node componentName="tSnowflakeRow" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="224" posY="96">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tSnowflakeRow_1"/>
+    <elementParameter field="CHECK" name="USE_EXISTING_CONNECTION" value="true"/>
+    <elementParameter field="COMPONENT_LIST" name="CONNECTION" value="tSnowflakeConnection_1"/>
+    <elementParameter field="MEMO_SQL" name="QUERY" value="CREATE OR REPLACE TABLE INT_ORDER_LINES AS&#10;SELECT o.order_id, o.customer_id, o.order_date, i.product_id, p.category, i.quantity,&#10;       ROUND(i.quantity * p.unit_price * (1 - i.discount), 2) AS line_amount&#10;FROM STG_ORDERS o&#10;JOIN STG_ORDER_ITEMS i ON i.order_id = o.order_id&#10;JOIN STG_PRODUCTS p ON p.product_id = i.product_id&#10;WHERE o.status IN ('SHIPPED', 'DELIVERED')"/>
+  </node>
+  <node componentName="tSnowflakeClose" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="384" posY="96">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tSnowflakeClose_1"/>
+    <elementParameter field="COMPONENT_LIST" name="CONNECTION" value="tSnowflakeConnection_1"/>
+  </node>
+  <connection connectorName="SUBJOB_OK" label="OnSubjobOk" lineStyle="1" metaname="tSnowflakeConnection_1" offsetLabelX="0" offsetLabelY="0" source="tSnowflakeConnection_1" target="tSnowflakeRow_1"/>
+  <connection connectorName="SUBJOB_OK" label="OnSubjobOk" lineStyle="1" metaname="tSnowflakeRow_1" offsetLabelX="0" offsetLabelY="0" source="tSnowflakeRow_1" target="tSnowflakeClose_1"/>
+</talendfile:ProcessType>
