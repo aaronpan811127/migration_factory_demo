@@ -1,0 +1,8 @@
+{
+  "stage": "setup",
+  "state": "running",
+  "attempt": 0,
+  "failing_checks": [],
+  "detail": "cloned; preparing sim",
+  "updated_at": "2026-12-15T22:51:29Z"
+}
