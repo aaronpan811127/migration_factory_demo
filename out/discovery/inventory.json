@@ -1,0 +1,988 @@
+{
+  "project": "/home/sandbox-agent/workspace/migration_factory_demo/talend_project",
+  "entry_job": "master_nightly",
+  "jobs": {
+    "INT_customer_orders": {
+      "file": "process/INT_customer_orders_0.1.item",
+      "type": "sql",
+      "components": [
+        {
+          "component": "tSnowflakeConnection",
+          "unique_name": "tSnowflakeConnection_1"
+        },
+        {
+          "component": "tSnowflakeRow",
+          "unique_name": "tSnowflakeRow_1"
+        },
+        {
+          "component": "tSnowflakeClose",
+          "unique_name": "tSnowflakeClose_1"
+        }
+      ],
+      "execution_order": [
+        "tSnowflakeConnection_1",
+        "tSnowflakeRow_1",
+        "tSnowflakeClose_1"
+      ],
+      "context": {
+        "load_start_date": {
+          "type": "id_String",
+          "default": "2024-01-01"
+        },
+        "vip_threshold": {
+          "type": "id_Integer",
+          "default": "2000"
+        },
+        "sf_warehouse": {
+          "type": "id_String",
+          "default": "ETL_WH"
+        }
+      },
+      "context_used_in_sql": [],
+      "sql": [
+        {
+          "component": "tSnowflakeRow_1",
+          "query": "CREATE OR REPLACE TABLE INT_CUSTOMER_ORDERS AS\nSELECT c.customer_id, c.country, COUNT(DISTINCT l.order_id) AS order_count,\n       ROUND(SUM(l.line_amount), 2) AS total_amount, MIN(l.order_date) AS first_order_date,\n       MAX(l.order_date) AS last_order_date\nFROM STG_CUSTOMERS c\nJOIN INT_ORDER_LINES l ON l.customer_id = c.customer_id\nGROUP BY c.customer_id, c.country"
+        }
+      ],
+      "statements": [
+        "CREATE OR REPLACE TABLE INT_CUSTOMER_ORDERS AS\nSELECT c.customer_id, c.country, COUNT(DISTINCT l.order_id) AS order_count,\n       ROUND(SUM(l.line_amount), 2) AS total_amount, MIN(l.order_date) AS first_order_date,\n       MAX(l.order_date) AS last_order_date\nFROM STG_CUSTOMERS c\nJOIN INT_ORDER_LINES l ON l.customer_id = c.customer_id\nGROUP BY c.customer_id, c.country"
+      ],
+      "children": [],
+      "writes": [
+        "INT_CUSTOMER_ORDERS"
+      ],
+      "reads": [
+        "STG_CUSTOMERS",
+        "INT_ORDER_LINES"
+      ],
+      "risks": [],
+      "depends_on_jobs": [
+        "INT_order_lines",
+        "STG_load_customers"
+      ]
+    },
+    "INT_order_lines": {
+      "file": "process/INT_order_lines_0.1.item",
+      "type": "sql",
+      "components": [
+        {
+          "component": "tSnowflakeConnection",
+          "unique_name": "tSnowflakeConnection_1"
+        },
+        {
+          "component": "tSnowflakeRow",
+          "unique_name": "tSnowflakeRow_1"
+        },
+        {
+          "component": "tSnowflakeClose",
+          "unique_name": "tSnowflakeClose_1"
+        }
+      ],
+      "execution_order": [
+        "tSnowflakeConnection_1",
+        "tSnowflakeRow_1",
+        "tSnowflakeClose_1"
+      ],
+      "context": {
+        "load_start_date": {
+          "type": "id_String",
+          "default": "2024-01-01"
+        },
+        "vip_threshold": {
+          "type": "id_Integer",
+          "default": "2000"
+        },
+        "sf_warehouse": {
+          "type": "id_String",
+          "default": "ETL_WH"
+        }
+      },
+      "context_used_in_sql": [],
+      "sql": [
+        {
+          "component": "tSnowflakeRow_1",
+          "query": "CREATE OR REPLACE TABLE INT_ORDER_LINES AS\nSELECT o.order_id, o.customer_id, o.order_date, i.product_id, p.category, i.quantity,\n       ROUND(i.quantity * p.unit_price * (1 - i.discount), 2) AS line_amount\nFROM STG_ORDERS o\nJOIN STG_ORDER_ITEMS i ON i.order_id = o.order_id\nJOIN STG_PRODUCTS p ON p.product_id = i.product_id\nWHERE o.status IN ('SHIPPED', 'DELIVERED')"
+        }
+      ],
+      "statements": [
+        "CREATE OR REPLACE TABLE INT_ORDER_LINES AS\nSELECT o.order_id, o.customer_id, o.order_date, i.product_id, p.category, i.quantity,\n       ROUND(i.quantity * p.unit_price * (1 - i.discount), 2) AS line_amount\nFROM STG_ORDERS o\nJOIN STG_ORDER_ITEMS i ON i.order_id = o.order_id\nJOIN STG_PRODUCTS p ON p.product_id = i.product_id\nWHERE o.status IN ('SHIPPED', 'DELIVERED')"
+      ],
+      "children": [],
+      "writes": [
+        "INT_ORDER_LINES"
+      ],
+      "reads": [
+        "STG_ORDERS",
+        "STG_ORDER_ITEMS",
+        "STG_PRODUCTS"
+      ],
+      "risks": [],
+      "depends_on_jobs": [
+        "STG_load_order_items",
+        "STG_load_orders",
+        "STG_load_products"
+      ]
+    },
+    "LEGACY_cleanup_tmp": {
+      "file": "process/LEGACY_cleanup_tmp_0.1.item",
+      "type": "sql",
+      "components": [
+        {
+          "component": "tSnowflakeConnection",
+          "unique_name": "tSnowflakeConnection_1"
+        },
+        {
+          "component": "tSnowflakeRow",
+          "unique_name": "tSnowflakeRow_1"
+        },
+        {
+          "component": "tSnowflakeClose",
+          "unique_name": "tSnowflakeClose_1"
+        }
+      ],
+      "execution_order": [
+        "tSnowflakeConnection_1",
+        "tSnowflakeRow_1",
+        "tSnowflakeClose_1"
+      ],
+      "context": {
+        "load_start_date": {
+          "type": "id_String",
+          "default": "2024-01-01"
+        },
+        "vip_threshold": {
+          "type": "id_Integer",
+          "default": "2000"
+        },
+        "sf_warehouse": {
+          "type": "id_String",
+          "default": "ETL_WH"
+        }
+      },
+      "context_used_in_sql": [],
+      "sql": [
+        {
+          "component": "tSnowflakeRow_1",
+          "query": "CREATE OR REPLACE TABLE TMP_LEGACY_ORDERS AS\nSELECT * FROM RAW_ORDERS WHERE status = 'test'"
+        }
+      ],
+      "statements": [
+        "CREATE OR REPLACE TABLE TMP_LEGACY_ORDERS AS\nSELECT * FROM RAW_ORDERS WHERE status = 'test'"
+      ],
+      "children": [],
+      "writes": [
+        "TMP_LEGACY_ORDERS"
+      ],
+      "reads": [
+        "RAW_ORDERS"
+      ],
+      "risks": [],
+      "depends_on_jobs": []
+    },
+    "MART_customer_ltv": {
+      "file": "process/MART_customer_ltv_0.1.item",
+      "type": "sql",
+      "components": [
+        {
+          "component": "tSnowflakeConnection",
+          "unique_name": "tSnowflakeConnection_1"
+        },
+        {
+          "component": "tSnowflakeRow",
+          "unique_name": "tSnowflakeRow_1"
+        },
+        {
+          "component": "tSnowflakeRow",
+          "unique_name": "tSnowflakeRow_2"
+        },
+        {
+          "component": "tSnowflakeClose",
+          "unique_name": "tSnowflakeClose_1"
+        }
+      ],
+      "execution_order": [
+        "tSnowflakeConnection_1",
+        "tSnowflakeRow_1",
+        "tSnowflakeRow_2",
+        "tSnowflakeClose_1"
+      ],
+      "context": {
+        "load_start_date": {
+          "type": "id_String",
+          "default": "2024-01-01"
+        },
+        "vip_threshold": {
+          "type": "id_Integer",
+          "default": "2000"
+        },
+        "sf_warehouse": {
+          "type": "id_String",
+          "default": "ETL_WH"
+        }
+      },
+      "context_used_in_sql": [
+        "vip_threshold"
+      ],
+      "sql": [
+        {
+          "component": "tSnowflakeRow_1",
+          "query": "CREATE OR REPLACE TABLE MART_CUSTOMER_LTV (\n  customer_id NUMBER, country VARCHAR, ltv NUMBER(14,2), segment VARCHAR\n)"
+        },
+        {
+          "component": "tSnowflakeRow_2",
+          "query": "INSERT INTO MART_CUSTOMER_LTV\nSELECT customer_id, country, total_amount AS ltv,\n       CASE WHEN total_amount >= ${context.vip_threshold} THEN 'VIP'\n            WHEN order_count >= 3 THEN 'REPEAT' ELSE 'STANDARD' END AS segment\nFROM INT_CUSTOMER_ORDERS"
+        }
+      ],
+      "statements": [
+        "CREATE OR REPLACE TABLE MART_CUSTOMER_LTV (\n  customer_id NUMBER, country VARCHAR, ltv NUMBER(14,2), segment VARCHAR\n)",
+        "INSERT INTO MART_CUSTOMER_LTV\nSELECT customer_id, country, total_amount AS ltv,\n       CASE WHEN total_amount >= ${context.vip_threshold} THEN 'VIP'\n            WHEN order_count >= 3 THEN 'REPEAT' ELSE 'STANDARD' END AS segment\nFROM INT_CUSTOMER_ORDERS"
+      ],
+      "children": [],
+      "writes": [
+        "MART_CUSTOMER_LTV"
+      ],
+      "reads": [
+        "INT_CUSTOMER_ORDERS"
+      ],
+      "risks": [
+        {
+          "type": "context_in_sql",
+          "variable": "vip_threshold",
+          "default": "2000"
+        }
+      ],
+      "depends_on_jobs": [
+        "INT_customer_orders"
+      ]
+    },
+    "MART_daily_sales": {
+      "file": "process/MART_daily_sales_0.1.item",
+      "type": "sql",
+      "components": [
+        {
+          "component": "tSnowflakeConnection",
+          "unique_name": "tSnowflakeConnection_1"
+        },
+        {
+          "component": "tSnowflakeRow",
+          "unique_name": "tSnowflakeRow_1"
+        },
+        {
+          "component": "tJava",
+          "unique_name": "tJava_1"
+        },
+        {
+          "component": "tSnowflakeClose",
+          "unique_name": "tSnowflakeClose_1"
+        }
+      ],
+      "execution_order": [
+        "tSnowflakeConnection_1",
+        "tSnowflakeRow_1",
+        "tJava_1",
+        "tSnowflakeClose_1"
+      ],
+      "context": {
+        "load_start_date": {
+          "type": "id_String",
+          "default": "2024-01-01"
+        },
+        "vip_threshold": {
+          "type": "id_Integer",
+          "default": "2000"
+        },
+        "sf_warehouse": {
+          "type": "id_String",
+          "default": "ETL_WH"
+        }
+      },
+      "context_used_in_sql": [],
+      "sql": [
+        {
+          "component": "tSnowflakeRow_1",
+          "query": "CREATE OR REPLACE TABLE MART_DAILY_SALES AS\nSELECT order_date, category, COUNT(DISTINCT order_id) AS orders, SUM(quantity) AS units,\n       ROUND(SUM(line_amount), 2) AS revenue\nFROM INT_ORDER_LINES\nGROUP BY order_date, category"
+        }
+      ],
+      "statements": [
+        "CREATE OR REPLACE TABLE MART_DAILY_SALES AS\nSELECT order_date, category, COUNT(DISTINCT order_id) AS orders, SUM(quantity) AS units,\n       ROUND(SUM(line_amount), 2) AS revenue\nFROM INT_ORDER_LINES\nGROUP BY order_date, category"
+      ],
+      "children": [],
+      "writes": [
+        "MART_DAILY_SALES"
+      ],
+      "reads": [
+        "INT_ORDER_LINES"
+      ],
+      "risks": [
+        {
+          "type": "unsupported_component",
+          "component": "tJava",
+          "unique_name": "tJava_1",
+          "detail": "System.out.println(\"[AUDIT] MART_daily_sales loaded at \" + TalendDate.getDate(\"yyyy-MM-dd HH:mm:ss\"));"
+        }
+      ],
+      "depends_on_jobs": [
+        "INT_order_lines"
+      ]
+    },
+    "RPT_exec_summary": {
+      "file": "process/RPT_exec_summary_0.1.item",
+      "type": "sql",
+      "components": [
+        {
+          "component": "tSnowflakeConnection",
+          "unique_name": "tSnowflakeConnection_1"
+        },
+        {
+          "component": "tSnowflakeRow",
+          "unique_name": "tSnowflakeRow_1"
+        },
+        {
+          "component": "tSnowflakeClose",
+          "unique_name": "tSnowflakeClose_1"
+        }
+      ],
+      "execution_order": [
+        "tSnowflakeConnection_1",
+        "tSnowflakeRow_1",
+        "tSnowflakeClose_1"
+      ],
+      "context": {
+        "load_start_date": {
+          "type": "id_String",
+          "default": "2024-01-01"
+        },
+        "vip_threshold": {
+          "type": "id_Integer",
+          "default": "2000"
+        },
+        "sf_warehouse": {
+          "type": "id_String",
+          "default": "ETL_WH"
+        }
+      },
+      "context_used_in_sql": [],
+      "sql": [
+        {
+          "component": "tSnowflakeRow_1",
+          "query": "-- exec KPI rollup; one row per country; refreshed nightly\nCREATE OR REPLACE TABLE RPT_EXEC_SUMMARY AS\nSELECT l.country, COUNT(*) AS customers, ROUND(SUM(l.ltv), 2) AS total_ltv,\n       SUM(CASE WHEN l.segment = 'VIP' THEN 1 ELSE 0 END) AS vip_customers,\n       (SELECT ROUND(SUM(revenue), 2) FROM MART_DAILY_SALES) AS company_revenue\nFROM MART_CUSTOMER_LTV l\nGROUP BY l.country;\nGRANT SELECT ON TABLE RPT_EXEC_SUMMARY TO ROLE ANALYST"
+        }
+      ],
+      "statements": [
+        "CREATE OR REPLACE TABLE RPT_EXEC_SUMMARY AS\nSELECT l.country, COUNT(*) AS customers, ROUND(SUM(l.ltv), 2) AS total_ltv,\n       SUM(CASE WHEN l.segment = 'VIP' THEN 1 ELSE 0 END) AS vip_customers,\n       (SELECT ROUND(SUM(revenue), 2) FROM MART_DAILY_SALES) AS company_revenue\nFROM MART_CUSTOMER_LTV l\nGROUP BY l.country",
+        "GRANT SELECT ON TABLE RPT_EXEC_SUMMARY TO ROLE ANALYST"
+      ],
+      "children": [],
+      "writes": [
+        "RPT_EXEC_SUMMARY"
+      ],
+      "reads": [
+        "MART_DAILY_SALES",
+        "MART_CUSTOMER_LTV"
+      ],
+      "risks": [
+        {
+          "type": "grant_statement",
+          "statement": "GRANT SELECT ON TABLE RPT_EXEC_SUMMARY TO ROLE ANALYST"
+        },
+        {
+          "type": "comment_contains_semicolon",
+          "component": "tSnowflakeRow_1"
+        }
+      ],
+      "depends_on_jobs": [
+        "MART_customer_ltv",
+        "MART_daily_sales"
+      ]
+    },
+    "STG_load_customers": {
+      "file": "process/STG_load_customers_0.1.item",
+      "type": "sql",
+      "components": [
+        {
+          "component": "tSnowflakeConnection",
+          "unique_name": "tSnowflakeConnection_1"
+        },
+        {
+          "component": "tSnowflakeRow",
+          "unique_name": "tSnowflakeRow_1"
+        },
+        {
+          "component": "tSnowflakeClose",
+          "unique_name": "tSnowflakeClose_1"
+        }
+      ],
+      "execution_order": [
+        "tSnowflakeConnection_1",
+        "tSnowflakeRow_1",
+        "tSnowflakeClose_1"
+      ],
+      "context": {
+        "load_start_date": {
+          "type": "id_String",
+          "default": "2024-01-01"
+        },
+        "vip_threshold": {
+          "type": "id_Integer",
+          "default": "2000"
+        },
+        "sf_warehouse": {
+          "type": "id_String",
+          "default": "ETL_WH"
+        }
+      },
+      "context_used_in_sql": [],
+      "sql": [
+        {
+          "component": "tSnowflakeRow_1",
+          "query": "CREATE OR REPLACE TABLE STG_CUSTOMERS AS\nSELECT customer_id, UPPER(TRIM(first_name)) AS first_name, UPPER(TRIM(last_name)) AS last_name,\n       LOWER(email) AS email, country, CAST(signup_date AS DATE) AS signup_date\nFROM RAW_CUSTOMERS\nWHERE customer_id IS NOT NULL"
+        }
+      ],
+      "statements": [
+        "CREATE OR REPLACE TABLE STG_CUSTOMERS AS\nSELECT customer_id, UPPER(TRIM(first_name)) AS first_name, UPPER(TRIM(last_name)) AS last_name,\n       LOWER(email) AS email, country, CAST(signup_date AS DATE) AS signup_date\nFROM RAW_CUSTOMERS\nWHERE customer_id IS NOT NULL"
+      ],
+      "children": [],
+      "writes": [
+        "STG_CUSTOMERS"
+      ],
+      "reads": [
+        "RAW_CUSTOMERS"
+      ],
+      "risks": [],
+      "depends_on_jobs": []
+    },
+    "STG_load_order_items": {
+      "file": "process/STG_load_order_items_0.1.item",
+      "type": "sql",
+      "components": [
+        {
+          "component": "tSnowflakeConnection",
+          "unique_name": "tSnowflakeConnection_1"
+        },
+        {
+          "component": "tSnowflakeRow",
+          "unique_name": "tSnowflakeRow_1"
+        },
+        {
+          "component": "tSnowflakeClose",
+          "unique_name": "tSnowflakeClose_1"
+        }
+      ],
+      "execution_order": [
+        "tSnowflakeConnection_1",
+        "tSnowflakeRow_1",
+        "tSnowflakeClose_1"
+      ],
+      "context": {
+        "load_start_date": {
+          "type": "id_String",
+          "default": "2024-01-01"
+        },
+        "vip_threshold": {
+          "type": "id_Integer",
+          "default": "2000"
+        },
+        "sf_warehouse": {
+          "type": "id_String",
+          "default": "ETL_WH"
+        }
+      },
+      "context_used_in_sql": [],
+      "sql": [
+        {
+          "component": "tSnowflakeRow_1",
+          "query": "CREATE OR REPLACE TABLE STG_ORDER_ITEMS AS\nSELECT order_item_id, order_id, product_id, quantity, CAST(discount AS NUMBER(5,2)) AS discount\nFROM RAW_ORDER_ITEMS\nWHERE quantity > 0"
+        }
+      ],
+      "statements": [
+        "CREATE OR REPLACE TABLE STG_ORDER_ITEMS AS\nSELECT order_item_id, order_id, product_id, quantity, CAST(discount AS NUMBER(5,2)) AS discount\nFROM RAW_ORDER_ITEMS\nWHERE quantity > 0"
+      ],
+      "children": [],
+      "writes": [
+        "STG_ORDER_ITEMS"
+      ],
+      "reads": [
+        "RAW_ORDER_ITEMS"
+      ],
+      "risks": [],
+      "depends_on_jobs": []
+    },
+    "STG_load_orders": {
+      "file": "process/STG_load_orders_0.1.item",
+      "type": "sql",
+      "components": [
+        {
+          "component": "tSnowflakeConnection",
+          "unique_name": "tSnowflakeConnection_1"
+        },
+        {
+          "component": "tSnowflakeRow",
+          "unique_name": "tSnowflakeRow_1"
+        },
+        {
+          "component": "tSnowflakeClose",
+          "unique_name": "tSnowflakeClose_1"
+        }
+      ],
+      "execution_order": [
+        "tSnowflakeConnection_1",
+        "tSnowflakeRow_1",
+        "tSnowflakeClose_1"
+      ],
+      "context": {
+        "load_start_date": {
+          "type": "id_String",
+          "default": "2024-01-01"
+        },
+        "vip_threshold": {
+          "type": "id_Integer",
+          "default": "2000"
+        },
+        "sf_warehouse": {
+          "type": "id_String",
+          "default": "ETL_WH"
+        }
+      },
+      "context_used_in_sql": [
+        "load_start_date"
+      ],
+      "sql": [
+        {
+          "component": "tSnowflakeRow_1",
+          "query": "-- incremental window; driven by context.load_start_date\nCREATE OR REPLACE TABLE STG_ORDERS AS\nSELECT order_id, customer_id, CAST(order_date AS DATE) AS order_date, UPPER(status) AS status\nFROM RAW_ORDERS\nWHERE order_date >= '${context.load_start_date}' AND status <> 'test'"
+        }
+      ],
+      "statements": [
+        "CREATE OR REPLACE TABLE STG_ORDERS AS\nSELECT order_id, customer_id, CAST(order_date AS DATE) AS order_date, UPPER(status) AS status\nFROM RAW_ORDERS\nWHERE order_date >= '${context.load_start_date}' AND status <> 'test'"
+      ],
+      "children": [],
+      "writes": [
+        "STG_ORDERS"
+      ],
+      "reads": [
+        "RAW_ORDERS"
+      ],
+      "risks": [
+        {
+          "type": "context_in_sql",
+          "variable": "load_start_date",
+          "default": "2024-01-01"
+        },
+        {
+          "type": "comment_contains_semicolon",
+          "component": "tSnowflakeRow_1"
+        }
+      ],
+      "depends_on_jobs": []
+    },
+    "STG_load_products": {
+      "file": "process/STG_load_products_0.1.item",
+      "type": "sql",
+      "components": [
+        {
+          "component": "tSnowflakeConnection",
+          "unique_name": "tSnowflakeConnection_1"
+        },
+        {
+          "component": "tSnowflakeRow",
+          "unique_name": "tSnowflakeRow_1"
+        },
+        {
+          "component": "tSnowflakeClose",
+          "unique_name": "tSnowflakeClose_1"
+        }
+      ],
+      "execution_order": [
+        "tSnowflakeConnection_1",
+        "tSnowflakeRow_1",
+        "tSnowflakeClose_1"
+      ],
+      "context": {
+        "load_start_date": {
+          "type": "id_String",
+          "default": "2024-01-01"
+        },
+        "vip_threshold": {
+          "type": "id_Integer",
+          "default": "2000"
+        },
+        "sf_warehouse": {
+          "type": "id_String",
+          "default": "ETL_WH"
+        }
+      },
+      "context_used_in_sql": [],
+      "sql": [
+        {
+          "component": "tSnowflakeRow_1",
+          "query": "CREATE OR REPLACE TABLE STG_PRODUCTS AS\nSELECT product_id, product_name, category, CAST(unit_price AS NUMBER(12,2)) AS unit_price\nFROM RAW_PRODUCTS"
+        }
+      ],
+      "statements": [
+        "CREATE OR REPLACE TABLE STG_PRODUCTS AS\nSELECT product_id, product_name, category, CAST(unit_price AS NUMBER(12,2)) AS unit_price\nFROM RAW_PRODUCTS"
+      ],
+      "children": [],
+      "writes": [
+        "STG_PRODUCTS"
+      ],
+      "reads": [
+        "RAW_PRODUCTS"
+      ],
+      "risks": [],
+      "depends_on_jobs": []
+    },
+    "master_nightly": {
+      "file": "process/master_nightly_0.1.item",
+      "type": "orchestrator",
+      "components": [
+        {
+          "component": "tRunJob",
+          "unique_name": "tRunJob_1"
+        },
+        {
+          "component": "tRunJob",
+          "unique_name": "tRunJob_2"
+        }
+      ],
+      "execution_order": [
+        "tRunJob_1",
+        "tRunJob_2"
+      ],
+      "context": {
+        "load_start_date": {
+          "type": "id_String",
+          "default": "2024-01-01"
+        },
+        "vip_threshold": {
+          "type": "id_Integer",
+          "default": "2000"
+        },
+        "sf_warehouse": {
+          "type": "id_String",
+          "default": "ETL_WH"
+        }
+      },
+      "context_used_in_sql": [],
+      "sql": [],
+      "statements": [],
+      "children": [
+        "orch_staging",
+        "orch_marts"
+      ],
+      "writes": [],
+      "reads": [],
+      "risks": [],
+      "depends_on_jobs": []
+    },
+    "orch_marts": {
+      "file": "process/orch_marts_0.1.item",
+      "type": "orchestrator",
+      "components": [
+        {
+          "component": "tRunJob",
+          "unique_name": "tRunJob_1"
+        },
+        {
+          "component": "tRunJob",
+          "unique_name": "tRunJob_2"
+        },
+        {
+          "component": "tRunJob",
+          "unique_name": "tRunJob_3"
+        },
+        {
+          "component": "tRunJob",
+          "unique_name": "tRunJob_4"
+        },
+        {
+          "component": "tRunJob",
+          "unique_name": "tRunJob_5"
+        }
+      ],
+      "execution_order": [
+        "tRunJob_1",
+        "tRunJob_2",
+        "tRunJob_3",
+        "tRunJob_4",
+        "tRunJob_5"
+      ],
+      "context": {
+        "load_start_date": {
+          "type": "id_String",
+          "default": "2024-01-01"
+        },
+        "vip_threshold": {
+          "type": "id_Integer",
+          "default": "2000"
+        },
+        "sf_warehouse": {
+          "type": "id_String",
+          "default": "ETL_WH"
+        }
+      },
+      "context_used_in_sql": [],
+      "sql": [],
+      "statements": [],
+      "children": [
+        "INT_order_lines",
+        "INT_customer_orders",
+        "MART_daily_sales",
+        "MART_customer_ltv",
+        "RPT_exec_summary"
+      ],
+      "writes": [],
+      "reads": [],
+      "risks": [],
+      "depends_on_jobs": []
+    },
+    "orch_staging": {
+      "file": "process/orch_staging_0.1.item",
+      "type": "orchestrator",
+      "components": [
+        {
+          "component": "tRunJob",
+          "unique_name": "tRunJob_1"
+        },
+        {
+          "component": "tRunJob",
+          "unique_name": "tRunJob_2"
+        },
+        {
+          "component": "tRunJob",
+          "unique_name": "tRunJob_3"
+        },
+        {
+          "component": "tRunJob",
+          "unique_name": "tRunJob_4"
+        }
+      ],
+      "execution_order": [
+        "tRunJob_1",
+        "tRunJob_2",
+        "tRunJob_3",
+        "tRunJob_4"
+      ],
+      "context": {
+        "load_start_date": {
+          "type": "id_String",
+          "default": "2024-01-01"
+        },
+        "vip_threshold": {
+          "type": "id_Integer",
+          "default": "2000"
+        },
+        "sf_warehouse": {
+          "type": "id_String",
+          "default": "ETL_WH"
+        }
+      },
+      "context_used_in_sql": [],
+      "sql": [],
+      "statements": [],
+      "children": [
+        "STG_load_customers",
+        "STG_load_products",
+        "STG_load_orders",
+        "STG_load_order_items"
+      ],
+      "writes": [],
+      "reads": [],
+      "risks": [],
+      "depends_on_jobs": []
+    }
+  },
+  "sql_jobs": [
+    "INT_customer_orders",
+    "INT_order_lines",
+    "LEGACY_cleanup_tmp",
+    "MART_customer_ltv",
+    "MART_daily_sales",
+    "RPT_exec_summary",
+    "STG_load_customers",
+    "STG_load_order_items",
+    "STG_load_orders",
+    "STG_load_products"
+  ],
+  "orchestrations": {
+    "master_nightly": [
+      "STG_load_customers",
+      "STG_load_products",
+      "STG_load_orders",
+      "STG_load_order_items",
+      "INT_order_lines",
+      "INT_customer_orders",
+      "MART_daily_sales",
+      "MART_customer_ltv",
+      "RPT_exec_summary"
+    ],
+    "orch_marts": [
+      "INT_order_lines",
+      "INT_customer_orders",
+      "MART_daily_sales",
+      "MART_customer_ltv",
+      "RPT_exec_summary"
+    ],
+    "orch_staging": [
+      "STG_load_customers",
+      "STG_load_products",
+      "STG_load_orders",
+      "STG_load_order_items"
+    ]
+  },
+  "root_orchestrators": [
+    "master_nightly"
+  ],
+  "schedule": [
+    {
+      "job": "master_nightly",
+      "cron_quartz": "0 0 2 * * ?",
+      "timezone": "America/New_York"
+    }
+  ],
+  "lineage": {
+    "table_writers": {
+      "INT_CUSTOMER_ORDERS": [
+        "INT_customer_orders"
+      ],
+      "INT_ORDER_LINES": [
+        "INT_order_lines"
+      ],
+      "TMP_LEGACY_ORDERS": [
+        "LEGACY_cleanup_tmp"
+      ],
+      "MART_CUSTOMER_LTV": [
+        "MART_customer_ltv"
+      ],
+      "MART_DAILY_SALES": [
+        "MART_daily_sales"
+      ],
+      "RPT_EXEC_SUMMARY": [
+        "RPT_exec_summary"
+      ],
+      "STG_CUSTOMERS": [
+        "STG_load_customers"
+      ],
+      "STG_ORDER_ITEMS": [
+        "STG_load_order_items"
+      ],
+      "STG_ORDERS": [
+        "STG_load_orders"
+      ],
+      "STG_PRODUCTS": [
+        "STG_load_products"
+      ]
+    },
+    "source_tables": [
+      "RAW_CUSTOMERS",
+      "RAW_ORDERS",
+      "RAW_ORDER_ITEMS",
+      "RAW_PRODUCTS"
+    ],
+    "edges": [
+      {
+        "from": "INT_order_lines",
+        "to": "INT_customer_orders"
+      },
+      {
+        "from": "STG_load_customers",
+        "to": "INT_customer_orders"
+      },
+      {
+        "from": "STG_load_order_items",
+        "to": "INT_order_lines"
+      },
+      {
+        "from": "STG_load_orders",
+        "to": "INT_order_lines"
+      },
+      {
+        "from": "STG_load_products",
+        "to": "INT_order_lines"
+      },
+      {
+        "from": "INT_customer_orders",
+        "to": "MART_customer_ltv"
+      },
+      {
+        "from": "INT_order_lines",
+        "to": "MART_daily_sales"
+      },
+      {
+        "from": "MART_customer_ltv",
+        "to": "RPT_exec_summary"
+      },
+      {
+        "from": "MART_daily_sales",
+        "to": "RPT_exec_summary"
+      }
+    ]
+  },
+  "target_tables": [
+    "STG_CUSTOMERS",
+    "STG_PRODUCTS",
+    "STG_ORDERS",
+    "STG_ORDER_ITEMS",
+    "INT_ORDER_LINES",
+    "INT_CUSTOMER_ORDERS",
+    "MART_DAILY_SALES",
+    "MART_CUSTOMER_LTV",
+    "RPT_EXEC_SUMMARY"
+  ],
+  "migration_scope": [
+    "STG_load_customers",
+    "STG_load_products",
+    "STG_load_orders",
+    "STG_load_order_items",
+    "INT_order_lines",
+    "INT_customer_orders",
+    "MART_daily_sales",
+    "MART_customer_ltv",
+    "RPT_exec_summary"
+  ],
+  "orphan_jobs": [
+    "LEGACY_cleanup_tmp"
+  ],
+  "ordering_violations": [],
+  "risks": [
+    {
+      "type": "context_in_sql",
+      "variable": "vip_threshold",
+      "default": "2000",
+      "job": "MART_customer_ltv"
+    },
+    {
+      "type": "unsupported_component",
+      "component": "tJava",
+      "unique_name": "tJava_1",
+      "detail": "System.out.println(\"[AUDIT] MART_daily_sales loaded at \" + TalendDate.getDate(\"yyyy-MM-dd HH:mm:ss\"));",
+      "job": "MART_daily_sales"
+    },
+    {
+      "type": "grant_statement",
+      "statement": "GRANT SELECT ON TABLE RPT_EXEC_SUMMARY TO ROLE ANALYST",
+      "job": "RPT_exec_summary"
+    },
+    {
+      "type": "comment_contains_semicolon",
+      "component": "tSnowflakeRow_1",
+      "job": "RPT_exec_summary"
+    },
+    {
+      "type": "context_in_sql",
+      "variable": "load_start_date",
+      "default": "2024-01-01",
+      "job": "STG_load_orders"
+    },
+    {
+      "type": "comment_contains_semicolon",
+      "component": "tSnowflakeRow_1",
+      "job": "STG_load_orders"
+    },
+    {
+      "type": "orphan_job",
+      "job": "LEGACY_cleanup_tmp",
+      "detail": "not called by any tRunJob; excluded from migration"
+    }
+  ]
+}
