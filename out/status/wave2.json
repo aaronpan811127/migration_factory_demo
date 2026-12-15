@@ -1,9 +1,9 @@
 {
   "wave": 2,
-  "stage": "setup",
+  "stage": "convert",
   "state": "done",
-  "attempt": 0,
+  "attempt": 1,
   "failing_checks": [],
-  "detail": "push ok; rebuild ok (RAW ok, prod reconcile ok)",
-  "updated_at": "2026-12-15T05:21:07Z"
+  "detail": "2 new + 4 frozen tasks, checks 8/8",
+  "updated_at": "2026-12-15T05:21:21Z"
 }
