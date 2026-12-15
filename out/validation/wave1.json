@@ -1,0 +1,162 @@
+{
+  "wave": 1,
+  "attempt": 1,
+  "ok": true,
+  "static_ok": true,
+  "failed_checks": [],
+  "checks": [
+    {
+      "name": "tasks_exist",
+      "ok": true,
+      "detail": "missing [], extra []"
+    },
+    {
+      "name": "unique_task_keys",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "conversion_self_checks",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "lineage:STG_CUSTOMERS",
+      "ok": true,
+      "detail": "depends_on [] vs lineage []"
+    },
+    {
+      "name": "sql_not_empty:STG_CUSTOMERS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no_talend_syntax:STG_CUSTOMERS",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "params_declared:STG_CUSTOMERS",
+      "ok": true,
+      "detail": "used [], passed [], job params ['load_date']"
+    },
+    {
+      "name": "lineage:STG_PRODUCTS",
+      "ok": true,
+      "detail": "depends_on [] vs lineage []"
+    },
+    {
+      "name": "sql_not_empty:STG_PRODUCTS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no_talend_syntax:STG_PRODUCTS",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "params_declared:STG_PRODUCTS",
+      "ok": true,
+      "detail": "used [], passed [], job params ['load_date']"
+    },
+    {
+      "name": "lineage:STG_ORDERS",
+      "ok": true,
+      "detail": "depends_on [] vs lineage []"
+    },
+    {
+      "name": "sql_not_empty:STG_ORDERS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no_talend_syntax:STG_ORDERS",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "params_declared:STG_ORDERS",
+      "ok": true,
+      "detail": "used ['load_date'], passed ['load_date'], job params ['load_date']"
+    },
+    {
+      "name": "lineage:STG_ORDER_ITEMS",
+      "ok": true,
+      "detail": "depends_on [] vs lineage []"
+    },
+    {
+      "name": "sql_not_empty:STG_ORDER_ITEMS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no_talend_syntax:STG_ORDER_ITEMS",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "params_declared:STG_ORDER_ITEMS",
+      "ok": true,
+      "detail": "used [], passed [], job params ['load_date']"
+    },
+    {
+      "name": "no_schedule_before_final",
+      "ok": true,
+      "detail": "hybrid waves are triggered by Talend run-now"
+    },
+    {
+      "name": "runs_succeeded",
+      "ok": true,
+      "detail": "[{}, {}]"
+    },
+    {
+      "name": "success_wrote_tables",
+      "ok": true,
+      "detail": "empty/missing: []"
+    }
+  ],
+  "runs": [
+    {
+      "run": "run1",
+      "result_state": "SUCCESS",
+      "duration_ms": 100,
+      "tasks": {
+        "STG_CUSTOMERS": "SUCCESS",
+        "STG_PRODUCTS": "SUCCESS",
+        "STG_ORDERS": "SUCCESS",
+        "STG_ORDER_ITEMS": "SUCCESS"
+      },
+      "errors": {},
+      "wave_tables_rows": {
+        "STG_CUSTOMERS": 295,
+        "STG_PRODUCTS": 57,
+        "STG_ORDERS": 1688,
+        "STG_ORDER_ITEMS": 5153
+      }
+    },
+    {
+      "run": "run2_rerun",
+      "result_state": "SUCCESS",
+      "duration_ms": 150,
+      "tasks": {
+        "STG_CUSTOMERS": "SUCCESS",
+        "STG_PRODUCTS": "SUCCESS",
+        "STG_ORDERS": "SUCCESS",
+        "STG_ORDER_ITEMS": "SUCCESS"
+      },
+      "errors": {},
+      "wave_tables_rows": {
+        "STG_CUSTOMERS": 295,
+        "STG_PRODUCTS": 57,
+        "STG_ORDERS": 1688,
+        "STG_ORDER_ITEMS": 5153
+      }
+    }
+  ],
+  "reconcile_report": "out/recon/wave1_attempt1.json",
+  "failing_set": [],
+  "failing_count": 0,
+  "progress_vs_previous": null,
+  "next_failure": null
+}
