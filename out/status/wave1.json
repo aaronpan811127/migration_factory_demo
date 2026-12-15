@@ -1,9 +1,9 @@
 {
   "wave": 1,
-  "stage": "convert",
-  "state": "done",
+  "stage": "validate",
+  "state": "running",
   "attempt": 1,
   "failing_checks": [],
-  "detail": "4 tasks, 16/16 self-checks ok, converter unchanged",
-  "updated_at": "2026-12-15T05:16:53Z"
+  "detail": "running tools/validate.py 1",
+  "updated_at": "2026-12-15T05:16:55Z"
 }
