@@ -1,9 +1,9 @@
 {
   "wave": 3,
   "stage": "review",
-  "state": "waiting",
+  "state": "done",
   "attempt": 1,
   "failing_checks": [],
-  "detail": "awaiting human review: Approve cutover / Request changes / Block wave",
-  "updated_at": "2026-12-15T05:25:30Z"
+  "detail": "Decision: approved",
+  "updated_at": "2026-12-15T05:30:10Z"
 }
