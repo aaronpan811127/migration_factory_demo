@@ -1,0 +1,185 @@
+{
+  "wave": 2,
+  "started_at": "2026-12-15T05:22:34+00:00",
+  "duration_s": 0.962,
+  "review": "approved",
+  "result": "SUCCESS",
+  "events": [
+    "restored talend_migration_wave1 from databricks/jobs/wave1.json",
+    "created talend_migration_wave2 job_id=1002",
+    "retired talend_migration_wave1 job_id=1001",
+    "Talend master rewritten (hybrid): talend_project/hybrid/MASTER_NIGHTLY_wave2.json"
+  ],
+  "steps": [
+    {
+      "type": "databricks_run_now",
+      "run_id": 50001,
+      "job_id": 1002,
+      "result_state": "SUCCESS",
+      "duration_ms": 354
+    },
+    {
+      "type": "tRunJob",
+      "process": "MART_DAILY_SALES",
+      "status": "OK",
+      "duration_s": 0.029
+    },
+    {
+      "type": "tRunJob",
+      "process": "MART_CUSTOMER_LTV",
+      "status": "OK",
+      "duration_s": 0.031
+    },
+    {
+      "type": "tRunJob",
+      "process": "RPT_EXEC_SUMMARY",
+      "status": "OK",
+      "duration_s": 0.024
+    }
+  ],
+  "injected_faults": [
+    "INT_ORDER_LINES"
+  ],
+  "retries": {
+    "INT_ORDER_LINES": 1
+  },
+  "databricks_run": {
+    "run_id": 50001,
+    "job_id": 1002,
+    "run_name": "talend_migration_wave2",
+    "trigger": "ONE_TIME (Talend run-now)",
+    "job_parameters": {
+      "load_date": "2026-12-01"
+    },
+    "start_time": "2026-12-15T05:22:34.180Z",
+    "end_time": "2026-12-15T05:22:34.534Z",
+    "run_duration_ms": 354,
+    "state": {
+      "life_cycle_state": "TERMINATED",
+      "result_state": "SUCCESS"
+    },
+    "tasks": [
+      {
+        "task_key": "STG_CUSTOMERS",
+        "depends_on": [],
+        "result_state": "SUCCESS",
+        "attempts": [
+          {
+            "attempt": 0,
+            "start_time": "2026-12-15T05:22:34.184Z",
+            "result_state": "SUCCESS",
+            "statements": 2,
+            "log": [],
+            "duration_ms": 66
+          }
+        ],
+        "retries": 0
+      },
+      {
+        "task_key": "STG_PRODUCTS",
+        "depends_on": [],
+        "result_state": "SUCCESS",
+        "attempts": [
+          {
+            "attempt": 0,
+            "start_time": "2026-12-15T05:22:34.188Z",
+            "result_state": "SUCCESS",
+            "statements": 2,
+            "log": [],
+            "duration_ms": 208
+          }
+        ],
+        "retries": 0
+      },
+      {
+        "task_key": "STG_ORDERS",
+        "depends_on": [],
+        "result_state": "SUCCESS",
+        "attempts": [
+          {
+            "attempt": 0,
+            "start_time": "2026-12-15T05:22:34.184Z",
+            "result_state": "SUCCESS",
+            "statements": 2,
+            "log": [],
+            "duration_ms": 39
+          }
+        ],
+        "retries": 0
+      },
+      {
+        "task_key": "STG_ORDER_ITEMS",
+        "depends_on": [],
+        "result_state": "SUCCESS",
+        "attempts": [
+          {
+            "attempt": 0,
+            "start_time": "2026-12-15T05:22:34.184Z",
+            "result_state": "SUCCESS",
+            "statements": 2,
+            "log": [],
+            "duration_ms": 163
+          }
+        ],
+        "retries": 0
+      },
+      {
+        "task_key": "INT_ORDER_LINES",
+        "depends_on": [
+          "STG_ORDERS",
+          "STG_ORDER_ITEMS",
+          "STG_PRODUCTS"
+        ],
+        "result_state": "SUCCESS",
+        "attempts": [
+          {
+            "attempt": 0,
+            "start_time": "2026-12-15T05:22:34.408Z",
+            "result_state": "FAILED",
+            "error": "TransientSnowflakeError: 250001 (08001): Failed to connect to DB: acme-eu1.snowflakecomputing.com:443 (injected transient fault)",
+            "duration_ms": 20
+          },
+          {
+            "attempt": 1,
+            "start_time": "2026-12-15T05:22:34.479Z",
+            "result_state": "SUCCESS",
+            "statements": 2,
+            "log": [],
+            "duration_ms": 38
+          }
+        ],
+        "retries": 1
+      },
+      {
+        "task_key": "INT_CUSTOMER_ORDERS",
+        "depends_on": [
+          "STG_CUSTOMERS",
+          "STG_ORDERS"
+        ],
+        "result_state": "SUCCESS",
+        "attempts": [
+          {
+            "attempt": 0,
+            "start_time": "2026-12-15T05:22:34.254Z",
+            "result_state": "SUCCESS",
+            "statements": 3,
+            "log": [],
+            "duration_ms": 42
+          }
+        ],
+        "retries": 0
+      }
+    ]
+  },
+  "talend_log": [
+    "AUDIT job=RPT_EXEC_SUMMARY load_date=2026-12-01 rows=4"
+  ],
+  "e2e_reconcile": "out/recon/wave2_e2e.json",
+  "e2e_ok": true,
+  "e2e_failing_set": [],
+  "still_on_talend": [
+    "MART_DAILY_SALES",
+    "MART_CUSTOMER_LTV",
+    "RPT_EXEC_SUMMARY"
+  ]
+}
