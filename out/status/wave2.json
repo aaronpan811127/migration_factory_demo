@@ -1,9 +1,9 @@
 {
   "wave": 2,
-  "stage": "validate",
-  "state": "done",
+  "stage": "review",
+  "state": "waiting",
   "attempt": 1,
   "failing_checks": [],
-  "detail": "attempt 1 PASS: 6 tables L0-L4 pass, INT_ORDER_LINES L5 pass, static 32/32",
-  "updated_at": "2026-12-15T05:21:38Z"
+  "detail": "awaiting human review in Inbox",
+  "updated_at": "2026-12-15T05:21:46Z"
 }
