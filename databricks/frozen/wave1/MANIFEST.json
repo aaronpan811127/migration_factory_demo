@@ -1,0 +1,20 @@
+{
+  "wave": 1,
+  "frozen_at": "2026-12-15T05:18:47+00:00",
+  "jobs": [
+    "STG_CUSTOMERS",
+    "STG_PRODUCTS",
+    "STG_ORDERS",
+    "STG_ORDER_ITEMS"
+  ],
+  "converter_sha256": "2e5c10fdbfbeb6cd50ac3a1933dd71474f84c7953d84eb3cc5203d294432a29a",
+  "run_id": 50001,
+  "files": {
+    "convert.py": "2e5c10fdbfbeb6cd50ac3a1933dd71474f84c7953d84eb3cc5203d294432a29a",
+    "sql/STG_CUSTOMERS.sql": "1c000d70c1650191ad113847dc055603476c8c9b59b2c54d1c015c0b4f67fee3",
+    "sql/STG_ORDERS.sql": "73479d0dd5ad806b33c8d4a3068e83d3000a62e2f23a487434ec8bdc3f696b08",
+    "sql/STG_ORDER_ITEMS.sql": "890685ffcff53166c75674b1cb6e0dc43328a991e5f56cab463abab232624098",
+    "sql/STG_PRODUCTS.sql": "b02923c174f7bc18fe158384768ebfaaa0eafb8af825a06ba573164326608bea",
+    "tasks.json": "ca9ade22dc01e44d580ebb02ab681908e671864d90eb5f684d342e037dfa1f1d"
+  }
+}

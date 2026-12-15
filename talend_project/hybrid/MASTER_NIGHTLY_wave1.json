@@ -1,0 +1,52 @@
+{
+  "master": "MASTER_NIGHTLY",
+  "wave": 1,
+  "mode": "hybrid",
+  "trigger": {
+    "enabled": true,
+    "job": "MASTER_NIGHTLY",
+    "cron_quartz": "0 30 2 * * ?",
+    "timezone": "Europe/Amsterdam"
+  },
+  "steps": [
+    {
+      "type": "databricks_run_now",
+      "component": "tRESTClient (POST /api/2.1/jobs/run-now)",
+      "job_id": 1001,
+      "job_name": "talend_migration_wave1",
+      "wait_for_completion": true,
+      "die_on_error": true
+    },
+    {
+      "type": "tRunJob",
+      "process": "INT_ORDER_LINES",
+      "transmit_whole_context": true
+    },
+    {
+      "type": "tRunJob",
+      "process": "INT_CUSTOMER_ORDERS",
+      "transmit_whole_context": true
+    },
+    {
+      "type": "tRunJob",
+      "process": "MART_DAILY_SALES",
+      "transmit_whole_context": true
+    },
+    {
+      "type": "tRunJob",
+      "process": "MART_CUSTOMER_LTV",
+      "transmit_whole_context": true
+    },
+    {
+      "type": "tRunJob",
+      "process": "RPT_EXEC_SUMMARY",
+      "transmit_whole_context": true
+    }
+  ],
+  "removed_tRunJobs": [
+    "STG_CUSTOMERS",
+    "STG_PRODUCTS",
+    "STG_ORDERS",
+    "STG_ORDER_ITEMS"
+  ]
+}

@@ -1,0 +1,132 @@
+[
+  {
+    "task_key": "STG_CUSTOMERS",
+    "description": "Talend job STG_CUSTOMERS (Snowflake SQL)",
+    "job_cluster_key": "single_node",
+    "spark_python_task": {
+      "python_file": "/Workspace/Shared/talend_migration/src/run_snowflake_sql.py",
+      "parameters": [
+        "--sql-file",
+        "/Workspace/Shared/talend_migration/sql/STG_CUSTOMERS.sql",
+        "--secret-scope",
+        "snowflake",
+        "--job-name",
+        "STG_CUSTOMERS"
+      ]
+    },
+    "libraries": [
+      {
+        "pypi": {
+          "package": "snowflake-connector-python"
+        }
+      }
+    ],
+    "max_retries": 1,
+    "min_retry_interval_millis": 60000,
+    "retry_on_timeout": false,
+    "timeout_seconds": 3600,
+    "email_notifications": {
+      "on_failure": [
+        "data-platform-oncall@example.com"
+      ]
+    }
+  },
+  {
+    "task_key": "STG_PRODUCTS",
+    "description": "Talend job STG_PRODUCTS (Snowflake SQL)",
+    "job_cluster_key": "single_node",
+    "spark_python_task": {
+      "python_file": "/Workspace/Shared/talend_migration/src/run_snowflake_sql.py",
+      "parameters": [
+        "--sql-file",
+        "/Workspace/Shared/talend_migration/sql/STG_PRODUCTS.sql",
+        "--secret-scope",
+        "snowflake",
+        "--job-name",
+        "STG_PRODUCTS"
+      ]
+    },
+    "libraries": [
+      {
+        "pypi": {
+          "package": "snowflake-connector-python"
+        }
+      }
+    ],
+    "max_retries": 1,
+    "min_retry_interval_millis": 60000,
+    "retry_on_timeout": false,
+    "timeout_seconds": 3600,
+    "email_notifications": {
+      "on_failure": [
+        "data-platform-oncall@example.com"
+      ]
+    }
+  },
+  {
+    "task_key": "STG_ORDERS",
+    "description": "Talend job STG_ORDERS (Snowflake SQL)",
+    "job_cluster_key": "single_node",
+    "spark_python_task": {
+      "python_file": "/Workspace/Shared/talend_migration/src/run_snowflake_sql.py",
+      "parameters": [
+        "--sql-file",
+        "/Workspace/Shared/talend_migration/sql/STG_ORDERS.sql",
+        "--secret-scope",
+        "snowflake",
+        "--job-name",
+        "STG_ORDERS",
+        "--param",
+        "load_date={{job.parameters.load_date}}"
+      ]
+    },
+    "libraries": [
+      {
+        "pypi": {
+          "package": "snowflake-connector-python"
+        }
+      }
+    ],
+    "max_retries": 1,
+    "min_retry_interval_millis": 60000,
+    "retry_on_timeout": false,
+    "timeout_seconds": 3600,
+    "email_notifications": {
+      "on_failure": [
+        "data-platform-oncall@example.com"
+      ]
+    }
+  },
+  {
+    "task_key": "STG_ORDER_ITEMS",
+    "description": "Talend job STG_ORDER_ITEMS (Snowflake SQL)",
+    "job_cluster_key": "single_node",
+    "spark_python_task": {
+      "python_file": "/Workspace/Shared/talend_migration/src/run_snowflake_sql.py",
+      "parameters": [
+        "--sql-file",
+        "/Workspace/Shared/talend_migration/sql/STG_ORDER_ITEMS.sql",
+        "--secret-scope",
+        "snowflake",
+        "--job-name",
+        "STG_ORDER_ITEMS"
+      ]
+    },
+    "libraries": [
+      {
+        "pypi": {
+          "package": "snowflake-connector-python"
+        }
+      }
+    ],
+    "max_retries": 1,
+    "min_retry_interval_millis": 60000,
+    "retry_on_timeout": false,
+    "timeout_seconds": 3600,
+    "email_notifications": {
+      "on_failure": [
+        "data-platform-oncall@example.com"
+      ]
+    }
+  }
+]
