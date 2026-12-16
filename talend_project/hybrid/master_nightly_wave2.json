@@ -1,0 +1,24 @@
+{
+  "master": "master_nightly",
+  "wave": 2,
+  "talend_trigger": "disabled",
+  "sequence": [
+    {
+      "type": "databricks_run_now",
+      "job_name": "factory-20261215-2148-wave2",
+      "job_id": 1001,
+      "replaces_tRunJobs": [
+        "STG_load_customers",
+        "STG_load_products",
+        "STG_load_orders",
+        "STG_load_order_items",
+        "INT_order_lines",
+        "INT_customer_orders",
+        "MART_daily_sales",
+        "MART_customer_ltv",
+        "RPT_exec_summary"
+      ]
+    }
+  ],
+  "schedule_owner": "databricks"
+}

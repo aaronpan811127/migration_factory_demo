@@ -1,0 +1,22 @@
+{
+  "wave": 2,
+  "jobs": [
+    "INT_customer_orders",
+    "MART_daily_sales",
+    "MART_customer_ltv",
+    "RPT_exec_summary"
+  ],
+  "tasks": 9,
+  "frozen_tasks": 5,
+  "parameters": [
+    "load_start_date",
+    "vip_threshold"
+  ],
+  "grants_moved_to_iac": {
+    "RPT_exec_summary": [
+      "GRANT SELECT ON TABLE RPT_EXEC_SUMMARY TO ROLE ANALYST"
+    ]
+  },
+  "status": "ok",
+  "errors": []
+}

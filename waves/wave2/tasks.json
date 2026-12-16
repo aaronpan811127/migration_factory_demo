@@ -1,0 +1,149 @@
+{
+  "wave": 2,
+  "jobs": [
+    "INT_customer_orders",
+    "MART_daily_sales",
+    "MART_customer_ltv",
+    "RPT_exec_summary"
+  ],
+  "tasks": [
+    {
+      "task_key": "INT_customer_orders",
+      "depends_on": [
+        {
+          "task_key": "INT_order_lines"
+        },
+        {
+          "task_key": "STG_load_customers"
+        }
+      ],
+      "job_cluster_key": "single_node",
+      "spark_python_task": {
+        "python_file": "/Workspace/Shared/talend_migration/src/run_snowflake_sql.py",
+        "parameters": [
+          "--sql-file",
+          "/Workspace/Shared/talend_migration/wave2/sql/INT_customer_orders.sql"
+        ]
+      },
+      "libraries": [
+        {
+          "pypi": {
+            "package": "snowflake-connector-python"
+          }
+        }
+      ],
+      "max_retries": 1,
+      "min_retry_interval_millis": 60000,
+      "email_notifications": {
+        "on_failure": [
+          "data-eng-oncall@example.com"
+        ]
+      }
+    },
+    {
+      "task_key": "MART_daily_sales",
+      "depends_on": [
+        {
+          "task_key": "INT_order_lines"
+        }
+      ],
+      "job_cluster_key": "single_node",
+      "spark_python_task": {
+        "python_file": "/Workspace/Shared/talend_migration/src/run_snowflake_sql.py",
+        "parameters": [
+          "--sql-file",
+          "/Workspace/Shared/talend_migration/wave2/sql/MART_daily_sales.sql",
+          "--audit",
+          "MART_daily_sales"
+        ]
+      },
+      "libraries": [
+        {
+          "pypi": {
+            "package": "snowflake-connector-python"
+          }
+        }
+      ],
+      "max_retries": 1,
+      "min_retry_interval_millis": 60000,
+      "email_notifications": {
+        "on_failure": [
+          "data-eng-oncall@example.com"
+        ]
+      }
+    },
+    {
+      "task_key": "MART_customer_ltv",
+      "depends_on": [
+        {
+          "task_key": "INT_customer_orders"
+        }
+      ],
+      "job_cluster_key": "single_node",
+      "spark_python_task": {
+        "python_file": "/Workspace/Shared/talend_migration/src/run_snowflake_sql.py",
+        "parameters": [
+          "--sql-file",
+          "/Workspace/Shared/talend_migration/wave2/sql/MART_customer_ltv.sql",
+          "--param",
+          "vip_threshold={{job.parameters.vip_threshold}}"
+        ]
+      },
+      "libraries": [
+        {
+          "pypi": {
+            "package": "snowflake-connector-python"
+          }
+        }
+      ],
+      "max_retries": 1,
+      "min_retry_interval_millis": 60000,
+      "email_notifications": {
+        "on_failure": [
+          "data-eng-oncall@example.com"
+        ]
+      }
+    },
+    {
+      "task_key": "RPT_exec_summary",
+      "depends_on": [
+        {
+          "task_key": "MART_customer_ltv"
+        },
+        {
+          "task_key": "MART_daily_sales"
+        }
+      ],
+      "job_cluster_key": "single_node",
+      "spark_python_task": {
+        "python_file": "/Workspace/Shared/talend_migration/src/run_snowflake_sql.py",
+        "parameters": [
+          "--sql-file",
+          "/Workspace/Shared/talend_migration/wave2/sql/RPT_exec_summary.sql"
+        ]
+      },
+      "libraries": [
+        {
+          "pypi": {
+            "package": "snowflake-connector-python"
+          }
+        }
+      ],
+      "max_retries": 1,
+      "min_retry_interval_millis": 60000,
+      "email_notifications": {
+        "on_failure": [
+          "data-eng-oncall@example.com"
+        ]
+      }
+    }
+  ],
+  "parameters": {
+    "vip_threshold": "2000"
+  },
+  "grants_moved_to_iac": {
+    "RPT_exec_summary": [
+      "GRANT SELECT ON TABLE RPT_EXEC_SUMMARY TO ROLE ANALYST"
+    ]
+  }
+}

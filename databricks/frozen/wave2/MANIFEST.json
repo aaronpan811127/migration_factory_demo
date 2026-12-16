@@ -1,0 +1,12 @@
+{
+  "wave": 2,
+  "frozen_at": "2026-12-16T00:25:49Z",
+  "files": {
+    "convert.py": "0bbbd697c5eb77ce7f79d251b3172d2b1d65b212deffefbafc20d67cb4482b5d",
+    "tasks.json": "83f416dc47c41acd90c1f019aec0fd75fd543f9561c0b46d609dbac8598dc132",
+    "sql/INT_customer_orders.sql": "5d677af3b711ccaf2b75e256a589bd567c5c8be55cfd0c72f6915b74040d7383",
+    "sql/MART_customer_ltv.sql": "efd4af85409567c975dd99bff857b410621a106863578cf9e731369e79019a2f",
+    "sql/MART_daily_sales.sql": "cadc0017363859ade462b60ddb091830aa464a9b3a676b05d7c3994bacd87728",
+    "sql/RPT_exec_summary.sql": "6d3c6539a0ed0b36f0b559ce74be3310544b31ddd6d3b869ddbc8177937ddd65"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "db": "/home/sandbox-agent/workspace/migration_factory_demo/sim/wave2_validate_run1.db",
+  "rerun_db": "/home/sandbox-agent/workspace/migration_factory_demo/sim/wave2_validate_run2.db",
+  "wave": 2,
+  "tables": [
+    {
+      "table": "STG_CUSTOMERS",
+      "wave": 1,
+      "passed_levels": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "status": "pass"
+    },
+    {
+      "table": "STG_PRODUCTS",
+      "wave": 1,
+      "passed_levels": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "status": "pass"
+    },
+    {
+      "table": "STG_ORDERS",
+      "wave": 1,
+      "passed_levels": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "status": "pass"
+    },
+    {
+      "table": "STG_ORDER_ITEMS",
+      "wave": 1,
+      "passed_levels": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "status": "pass"
+    },
+    {
+      "table": "INT_ORDER_LINES",
+      "wave": 1,
+      "passed_levels": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "status": "pass"
+    },
+    {
+      "table": "INT_CUSTOMER_ORDERS",
+      "wave": 2,
+      "passed_levels": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "status": "pass"
+    },
+    {
+      "table": "MART_DAILY_SALES",
+      "wave": 2,
+      "passed_levels": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "status": "pass"
+    },
+    {
+      "table": "MART_CUSTOMER_LTV",
+      "wave": 2,
+      "passed_levels": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "status": "pass"
+    },
+    {
+      "table": "RPT_EXEC_SUMMARY",
+      "wave": 2,
+      "passed_levels": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "status": "pass"
+    }
+  ],
+  "failures": [],
+  "failing_set": [],
+  "progress_vs_previous": null,
+  "passed": true
+}

@@ -1,0 +1,114 @@
+{
+  "wave": 2,
+  "deploy": {
+    "action": "create",
+    "job_id": 1001,
+    "job_name": "factory-20261215-2148-wave2",
+    "retired_job_id": null
+  },
+  "injected_faults": [
+    "MART_customer_ltv"
+  ],
+  "state": "SUCCESS",
+  "duration_seconds": 0.249,
+  "steps": [
+    {
+      "type": "databricks_run_now",
+      "job": "factory-20261215-2148-wave2",
+      "result": {
+        "run_id": 5004,
+        "job_id": 1001,
+        "job_name": "factory-20261215-2148-wave2",
+        "state": "SUCCESS",
+        "duration_seconds": 0.247,
+        "parameters": {
+          "load_start_date": "2024-01-01",
+          "vip_threshold": "2000"
+        },
+        "tasks": [
+          {
+            "task_key": "STG_load_customers",
+            "state": "SUCCESS",
+            "attempts": 1,
+            "statements": 1,
+            "seconds": 0.027,
+            "error": null,
+            "retried_after": null
+          },
+          {
+            "task_key": "STG_load_products",
+            "state": "SUCCESS",
+            "attempts": 1,
+            "statements": 1,
+            "seconds": 0.025,
+            "error": null,
+            "retried_after": null
+          },
+          {
+            "task_key": "STG_load_orders",
+            "state": "SUCCESS",
+            "attempts": 1,
+            "statements": 1,
+            "seconds": 0.025,
+            "error": null,
+            "retried_after": null
+          },
+          {
+            "task_key": "STG_load_order_items",
+            "state": "SUCCESS",
+            "attempts": 1,
+            "statements": 1,
+            "seconds": 0.028,
+            "error": null,
+            "retried_after": null
+          },
+          {
+            "task_key": "INT_order_lines",
+            "state": "SUCCESS",
+            "attempts": 1,
+            "statements": 1,
+            "seconds": 0.028,
+            "error": null,
+            "retried_after": null
+          },
+          {
+            "task_key": "INT_customer_orders",
+            "state": "SUCCESS",
+            "attempts": 1,
+            "statements": 1,
+            "seconds": 0.026,
+            "error": null,
+            "retried_after": null
+          },
+          {
+            "task_key": "MART_daily_sales",
+            "state": "SUCCESS",
+            "attempts": 1,
+            "statements": 1,
+            "seconds": 0.028,
+            "error": null,
+            "retried_after": null
+          },
+          {
+            "task_key": "MART_customer_ltv",
+            "state": "SUCCESS",
+            "attempts": 2,
+            "statements": 2,
+            "seconds": 0.038,
+            "error": null,
+            "retried_after": "TransientError: injected transient fault (simulated warehouse timeout)"
+          },
+          {
+            "task_key": "RPT_exec_summary",
+            "state": "SUCCESS",
+            "attempts": 1,
+            "statements": 1,
+            "seconds": 0.023,
+            "error": null,
+            "retried_after": null
+          }
+        ]
+      }
+    }
+  ]
+}
