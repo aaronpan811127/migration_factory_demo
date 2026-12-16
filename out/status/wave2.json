@@ -1,8 +1,8 @@
 {
   "stage": "execute",
-  "state": "running",
+  "state": "done",
   "attempt": 1,
   "failing_checks": [],
-  "detail": "cutover started",
-  "updated_at": "2026-12-16T00:25:46Z"
+  "detail": "cut over; run SUCCESS 0.249s; e2e reconciled; frozen wave2",
+  "updated_at": "2026-12-16T00:26:03Z"
 }
