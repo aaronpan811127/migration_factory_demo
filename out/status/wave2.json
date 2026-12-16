@@ -1,8 +1,8 @@
 {
   "stage": "validate",
-  "state": "running",
+  "state": "done",
   "attempt": 1,
   "failing_checks": [],
-  "detail": "attempt 1",
-  "updated_at": "2026-12-16T00:18:51Z"
+  "detail": "all 9 tables pass; 5 structural checks ok",
+  "updated_at": "2026-12-16T00:19:02Z"
 }
