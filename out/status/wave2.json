@@ -1,8 +1,8 @@
 {
   "stage": "review",
-  "state": "waiting",
+  "state": "done",
   "attempt": 1,
   "failing_checks": [],
-  "detail": "awaiting user decision on cutover",
-  "updated_at": "2026-12-16T00:19:34Z"
+  "detail": "approved by user",
+  "updated_at": "2026-12-16T00:25:36Z"
 }
