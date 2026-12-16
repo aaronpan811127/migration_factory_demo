@@ -1,8 +1,8 @@
 {
-  "stage": "review",
-  "state": "done",
+  "stage": "execute",
+  "state": "running",
   "attempt": 1,
   "failing_checks": [],
-  "detail": "approved by user",
-  "updated_at": "2026-12-16T00:25:36Z"
+  "detail": "cutover started",
+  "updated_at": "2026-12-16T00:25:46Z"
 }
