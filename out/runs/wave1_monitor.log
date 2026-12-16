@@ -1,0 +1,13 @@
+23:54:49 run=5003 job=factory-20261215-2148-wave1 task=STG_load_customers state=RUNNING attempt=1
+23:54:49 run=5003 job=factory-20261215-2148-wave1 task=STG_load_customers state=SUCCESS attempt=1
+23:54:49 run=5003 job=factory-20261215-2148-wave1 task=STG_load_products state=RUNNING attempt=1
+23:54:49 run=5003 job=factory-20261215-2148-wave1 task=STG_load_products state=SUCCESS attempt=1
+23:54:49 run=5003 job=factory-20261215-2148-wave1 task=STG_load_orders state=RUNNING attempt=1
+23:54:49 run=5003 job=factory-20261215-2148-wave1 task=STG_load_orders state=FAILED attempt=1 detail=TransientError: injected transient fault (simulated warehouse timeout)
+23:54:49 run=5003 job=factory-20261215-2148-wave1 task=STG_load_orders state=RETRYING attempt=1
+23:54:49 run=5003 job=factory-20261215-2148-wave1 task=STG_load_orders state=RUNNING attempt=2
+23:54:49 run=5003 job=factory-20261215-2148-wave1 task=STG_load_orders state=SUCCESS attempt=2
+23:54:49 run=5003 job=factory-20261215-2148-wave1 task=STG_load_order_items state=RUNNING attempt=1
+23:54:49 run=5003 job=factory-20261215-2148-wave1 task=STG_load_order_items state=SUCCESS attempt=1
+23:54:49 run=5003 job=factory-20261215-2148-wave1 task=INT_order_lines state=RUNNING attempt=1
+23:54:49 run=5003 job=factory-20261215-2148-wave1 task=INT_order_lines state=SUCCESS attempt=1

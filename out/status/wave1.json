@@ -1,0 +1,8 @@
+{
+  "stage": "execute",
+  "state": "done",
+  "attempt": 1,
+  "failing_checks": [],
+  "detail": "run SUCCESS 0.282s; e2e reconciled 9 tables; frozen wave1 (7 files)",
+  "updated_at": "2026-12-15T23:54:59Z"
+}
