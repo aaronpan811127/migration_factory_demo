@@ -1,8 +1,8 @@
 {
-  "stage": "setup",
-  "state": "done",
-  "attempt": 0,
+  "stage": "convert",
+  "state": "running",
+  "attempt": 1,
   "failing_checks": [],
-  "detail": "prepare-only exit 0; sources and prod stand-in reconcile",
-  "updated_at": "2026-12-16T00:18:36Z"
+  "detail": "attempt 1",
+  "updated_at": "2026-12-16T00:18:38Z"
 }
