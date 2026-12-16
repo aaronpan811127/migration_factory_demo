@@ -1,6 +1,6 @@
 ---
 name: wave-migration
-description: Procedures for the Talend → Databricks Workflows migration factory - planning dependency-ordered waves, designing the reconciliation spec and playbook, and running one wave (setup, convert, validate, review, execute and freeze) in a wave session, including incremental re-runs. Use in the wave-plan, recon-design and framework steps and in every wave session.
+description: Procedures for the Talend → Databricks Workflows migration factory - planning dependency-ordered waves, designing the reconciliation spec and playbook, and running one wave (setup, convert, validate, review, execute and freeze) in a wave session, including incremental re-runs and skill feedback. Use in the wave-plan, recon-design, framework and skill-update steps and in every wave session.
 ---
 
 # Wave migration
@@ -80,6 +80,13 @@ shared spec or `.claude/skills/`; cut over only after review approval (or a skip
 commit `[waveN][<stage>] <state>`, push, and end the reply with
 `WAVE-STATUS wave=N stage=… state=… attempt=… commit=<sha>`. `waiting` = waiting for the user.
 
+**Skill feedback.** Throughout, append to `out/skill_feedback/waveN.md` (commit with the stage's next commit):
+- departures from this skill and why (including conflicts where the workflow's step won);
+- fixes that worked: signature, cause, rule changed, attempt, commit;
+- new playbook rows (signature → cause → fix target) not in §2;
+- instructions that were unclear, wrong or missing.
+Write `none` if there is nothing. Never edit this skill directly; §7 turns feedback into a reviewed PR.
+
 ### 4.1 Setup
 - `git clone <repo> migration_factory_demo && cd migration_factory_demo && git checkout factory/<run>/wave-N`.
 - Plan the session's steps `setup`, `convert`, `validate`, `review`, `execute`.
@@ -147,3 +154,21 @@ A prior run exists if `main` has `databricks/frozen/wave*/MANIFEST.json`, a `fac
 - **incremental**: §1–§4 incremental rules apply; waves start at K+1 with only the listed jobs.
 - **fresh**: today's behaviour; wave PRs replace `databricks/frozen/`.
 - **stop**: nothing to do.
+
+## 7. Skill updates (`skill-update` step)
+
+Turns a run's lessons into a proposed edit of this file, reviewed by the user as a PR.
+
+- Evidence: `out/skill_feedback/wave*.md` from this run's waves, the report's recurring signatures and
+  base-converter candidates, and the skill-vs-step conflicts noted by the run.
+- Propose a change only with evidence (link the wave, attempt and commit for each). Prefer adding playbook rows,
+  clarifying steps and recording lessons over rewriting sections. Keep section numbers and headings stable
+  (the workflow cites `§n`); new material goes in an existing section or a new section at the end.
+- Never change in the edit (propose in the PR body instead, for the user to decide): tolerances, escalation and
+  self-correction limits, the status protocol, the frozen-file and never-edit rules, the commit conventions.
+- Converter code fixes are not skill changes; they stay backport candidates for `tools/convert.py`.
+- Add a changelog line below: next version, date, run ID, summary.
+
+## Changelog
+
+- v1 (2026-12-16): initial version, from the workflow's step Details; adds incremental runs and skill feedback.
