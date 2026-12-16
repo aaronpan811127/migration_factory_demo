@@ -1,8 +1,8 @@
 {
-  "stage": "validate",
-  "state": "done",
+  "stage": "review",
+  "state": "waiting",
   "attempt": 1,
   "failing_checks": [],
-  "detail": "all 9 tables pass; 5 structural checks ok",
-  "updated_at": "2026-12-16T00:19:02Z"
+  "detail": "awaiting user decision on cutover",
+  "updated_at": "2026-12-16T00:19:34Z"
 }
