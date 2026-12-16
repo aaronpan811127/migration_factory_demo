@@ -1,8 +1,8 @@
 {
   "stage": "setup",
-  "state": "running",
+  "state": "done",
   "attempt": 0,
   "failing_checks": [],
-  "detail": "cloned; proving push access",
-  "updated_at": "2026-12-16T00:18:24Z"
+  "detail": "prepare-only exit 0; sources and prod stand-in reconcile",
+  "updated_at": "2026-12-16T00:18:36Z"
 }
