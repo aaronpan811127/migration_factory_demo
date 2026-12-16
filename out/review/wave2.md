@@ -70,3 +70,6 @@ None (no converter changes).
 
 ## Recommendation
 Approve cutover — every check passed.
+
+## Decision
+Approve cutover — approved by the user via the review step on 2026-12-16T00:25:34Z.
