@@ -106,7 +106,9 @@ Write `none` if there is nothing. Never edit this skill directly; §7 turns feed
 - `python3 tools/validate.py N <mode flags>`: static checks, two isolated runs, reconcile wave N's and earlier waves'
   tables (unchanged); writes `out/validation/waveN.json` and `out/recon/waveN_attempt<k>.json`. Exit 0 = pass.
 - On failure take the first failure in lineage order with `self_correctable: true`, change its `fix_target` rule in
-  `waves/waveN/convert.py` (or the runner), reconvert, revalidate, log it.
+  `waves/waveN/convert.py`, reconvert, revalidate, log it. A fix that needs a shared file (`databricks/src/`,
+  `tools/*.py`) is not self-correctable in the wave: escalate it, and record the proposed change (file, diff,
+  signature) in `converter_changes.md` and the skill feedback, for §8.
 - Stop with `stage=validate state=failed` (reason and remaining failures in `detail`) when an attempt doesn't shrink
   `failing_set`, the limit is hit, or the next failure isn't self-correctable.
 - A SUCCESS run writing no tables is a failure. Never edit output SQL, the baseline, the spec, tolerances or frozen tasks to pass.
@@ -157,7 +159,7 @@ A prior run exists if `main` has `databricks/frozen/wave*/MANIFEST.json`, a `fac
 
 ## 7. Skill updates (`skill-update` step)
 
-Turns a run's lessons into a proposed edit of this file, reviewed by the user as a PR.
+Turns a run's lessons into a proposed edit of this file, reviewed by the user in one PR together with §8's code backport.
 
 - Evidence: `out/skill_feedback/wave*.md` from this run's waves, the report's recurring signatures and
   base-converter candidates, and the skill-vs-step conflicts noted by the run.
@@ -166,9 +168,30 @@ Turns a run's lessons into a proposed edit of this file, reviewed by the user as
   (the workflow cites `§n`); new material goes in an existing section or a new section at the end.
 - Never change in the edit (propose in the PR body instead, for the user to decide): tolerances, escalation and
   self-correction limits, the status protocol, the frozen-file and never-edit rules, the commit conventions.
-- Converter code fixes are not skill changes; they stay backport candidates for `tools/convert.py`.
+- Converter and tool code fixes are not skill text; they are backported to the shared tools by §8, in the same PR.
 - Add a changelog line below: next version, date, run ID, summary.
+
+## 8. Code backport (`skill-update` step, same PR as §7)
+
+Brings fixes made in wave converter copies, and escalated shared-file fixes, back into the shared tools so the next
+run (fresh or incremental, any repo using these tools) starts from them.
+
+- Sources: the last frozen `databricks/frozen/wave<last>/convert.py` vs `tools/convert.py` (`diff -u`), the
+  `converter_changes.md` entries of this run (backport candidates, escalated shared-file fixes), and skill feedback.
+- Port each fix into `tools/convert.py`, `databricks/src/run_snowflake_sql.py` or `tools/*.py`; link each to its
+  `converter_changes.md` entry (wave, attempt, commit). Generalize a wave-specific fix only if the evidence supports it;
+  otherwise leave it as a candidate in the PR body.
+- Never edit `databricks/frozen/`, `waves/`, `out/baseline/` or `out/recon/recon_spec.json`.
+- Regression check, written to `out/backport/regression.json` and summarized in the PR body:
+  1. For each frozen wave k in order: `python3 tools/convert.py k --frozen databricks/frozen --wave-dir /tmp/regress/wave<k> --out /tmp/regress/wave<k>.json`.
+  2. Compare `/tmp/regress/wave<k>/{tasks.json,sql/*}` with `databricks/frozen/wave<k>/` by sha256 (the `MANIFEST.json` `files`).
+  3. `python3 tools/validate.py k --rebuild` (sim) for each wave.
+- Differences don't block the PR: list each (wave, file, `diff -u` excerpt, the fix that causes it, whether it changes
+  results) under **Regression differences — accept?** in the PR body. Merging the PR accepts them; frozen waves stay as
+  they are, and the differences apply only to future conversions. A failing `validate.py` is listed the same way, marked
+  as a failure.
+- Tests or self-checks added for a fix go in `tools/` next to the code.
 
 ## Changelog
 
-- v1 (2026-12-16): initial version, from the workflow's step Details; adds incremental runs and skill feedback.
+- v1 (2026-12-16): initial version, from the workflow's step Details; adds incremental runs, skill feedback and code backport.
