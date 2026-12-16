@@ -73,3 +73,10 @@ Approve cutover — every check passed.
 
 ## Decision
 Approve cutover — approved by the user via the review step on 2026-12-16T00:25:34Z.
+
+## Execution (cutover)
+- `execute.py 2 MART_customer_ltv`: job `factory-20261215-2148-wave2` created (sim job_id 1001), run 5004 SUCCESS in 0.249s.
+- Injected transient fault on MART_customer_ltv: failed attempt 1, retried, SUCCESS attempt 2.
+- `retired_job_id`: null — expected in simulation (sandbox registry starts empty; IDs restart at 1001).
+- Talend `master_nightly` trigger disabled; schedule owner databricks (`talend_project/hybrid/master_nightly_wave2.json`).
+- End-to-end reconciliation: all 9 tables pass (`out/recon/wave2_e2e.json`). Frozen to `databricks/frozen/wave2/` with `MANIFEST.json`.
